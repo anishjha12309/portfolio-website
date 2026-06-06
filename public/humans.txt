@@ -1,0 +1,35 @@
+/* TEAM */
+
+  Developer / Designer : Anish Kumar Jha
+  Role                 : Full-Stack Engineer
+  Contact              : anish77jha@gmail.com
+  Location             : Faridabad, Haryana — India
+  GitHub               : https://github.com/anishjha12309
+  LinkedIn             : https://www.linkedin.com/in/anishkjha
+
+
+/* THANKS */
+
+  You, for reading the humans.txt. You clearly know where the good
+  stuff hides. Say hi — I reply to people who find this file.
+
+
+/* SITE */
+
+  Last update : 2026
+  Language    : English
+  Doctype     : HTML5
+  Standards   : HTML5, CSS3, a11y, prefers-reduced-motion
+  Components  : Next.js 14, TypeScript, Tailwind CSS, Framer Motion
+  Hosting     : Vercel
+  IDE         : VS Code
+
+  Tip: press ⌘K / Ctrl+K anywhere, and try typing `help` in the
+  hero terminal.
+
+                  __
+                 / _|
+   __ _ _ __  __| |_   ___
+  / _` | '_ \/ _` | |/ __|
+ | (_| | | | \__,_| |\__ \
+  \__,_|_| |_|     |_|___/   < built by a human (mostly)
