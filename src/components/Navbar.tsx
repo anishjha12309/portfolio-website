@@ -64,7 +64,7 @@ export function Navbar() {
             data-cursor="hover"
             aria-label="Open command palette to navigate"
             title="Navigate — ⌘K / Ctrl+K"
-            className="flex h-8 shrink-0 items-center justify-center gap-0.5 rounded-md bg-accent/10 px-2 font-mono text-xs font-normal text-accent transition-colors hover:bg-accent/20"
+            className="flex h-8 shrink-0 items-center justify-center gap-0.5 rounded-md bg-accent/10 px-2 font-mono text-xs font-normal text-accent transition-colors"
           >
             <span className="text-sm font-normal leading-none">⌘</span>
             <span className="font-normal leading-none">K</span>

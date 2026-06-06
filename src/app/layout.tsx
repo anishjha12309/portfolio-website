@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { profile } from "@/lib/data";
+import { siteUrl } from "@/lib/site";
 
 const sans = Inter({
   subsets: ["latin"],
@@ -22,7 +23,7 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const url = "https://anishjha.dev";
+const url = siteUrl;
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
