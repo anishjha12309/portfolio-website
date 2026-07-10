@@ -21,7 +21,7 @@ const nyght = Playfair_Display({
   display: "swap",
 });
 
-const siteUrl = "https://anishkumarjha.dev";
+const siteUrl = "https://anishjha-dev.vercel.app";
 const description =
   "Anish Kumar Jha — Full-Stack Engineer & AI-systems builder. I ship end-to-end products: pgvector RAG pipelines, real-time microservices, and sub-1.2s, animation-rich interfaces.";
 
