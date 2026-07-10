@@ -150,7 +150,7 @@ export default function Hero() {
               </span>
               <span
                 ref={secondLineRef}
-                className="mt-1 block font-sans font-light text-ink"
+                className="mt-1 block font-serif italic text-bright"
                 style={{ fontSize: "clamp(2.6rem, 8.5vw, 6.5rem)" }}
               >
                 Engineer
