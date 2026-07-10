@@ -1,28 +1,52 @@
-import { marqueeSkills } from "@/lib/data";
+const TAGLINES = [
+  "Ship Products, Not Just Prototypes",
+  "Engineer Systems, Not Just Screens",
+  "I Build the Pipeline, You Get the Insight",
+  "I Shape Real-Time Experiences",
+  "Code Beyond Features, Create Impact",
+];
 
-export function Marquee() {
-  const items = [...marqueeSkills, ...marqueeSkills];
+function Track({ reverse = false }: { reverse?: boolean }) {
+  // Duplicate the sequence so the -50% translate loops seamlessly.
+  const items = [...TAGLINES, ...TAGLINES];
   return (
-    <div className="relative overflow-hidden border-y border-line py-5">
-      <div
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-bg to-transparent"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-bg to-transparent"
-        aria-hidden
-      />
-      <div className="flex w-max animate-marquee gap-10 whitespace-nowrap will-change-transform">
-        {items.map((skill, i) => (
+    <div
+      className={`flex w-max shrink-0 items-center gap-10 pr-10 ${
+        reverse ? "animate-marquee [animation-direction:reverse]" : "animate-marquee"
+      }`}
+    >
+      {items.map((t, idx) => (
+        <span key={idx} className="flex items-center gap-10 whitespace-nowrap">
           <span
-            key={i}
-            className="flex items-center gap-10 font-mono text-sm text-muted"
+            className="font-serif text-black"
+            style={{ fontSize: "clamp(1.5rem, 4vw, 3rem)" }}
           >
-            {skill}
-            <span className="text-accent">✦</span>
+            {t.split(",")[0]}
+            {t.includes(",") ? "," : ""}
+            {t.includes(",") && (
+              <span className="italic"> {t.split(",").slice(1).join(",").trim()}</span>
+            )}
           </span>
-        ))}
-      </div>
+          <span aria-hidden className="text-black/50">
+            ◎
+          </span>
+        </span>
+      ))}
     </div>
+  );
+}
+
+export default function Marquee() {
+  return (
+    <section
+      aria-label="Guiding principles marquee"
+      className="relative z-10 overflow-hidden bg-bright py-6"
+      style={{ transform: "rotate(-2.5deg) scale(1.04)" }}
+    >
+      <div className="flex overflow-hidden">
+        <Track />
+        <Track />
+      </div>
+    </section>
   );
 }

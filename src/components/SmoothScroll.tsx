@@ -1,0 +1,57 @@
+"use client";
+
+import { useEffect } from "react";
+import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+/**
+ * Wraps the whole page in a Lenis smooth-scroll instance and syncs it with
+ * GSAP's ScrollTrigger so scroll-driven animations stay in lockstep.
+ * Disables itself entirely when the user prefers reduced motion.
+ */
+export default function SmoothScroll({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (prefersReduced) {
+      return;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const raf = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
+    // Refresh once fonts/layout settle so triggers use final positions.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", refresh);
+    const t = setTimeout(refresh, 400);
+
+    return () => {
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+      window.removeEventListener("load", refresh);
+      clearTimeout(t);
+    };
+  }, []);
+
+  return <>{children}</>;
+}

@@ -1,79 +1,65 @@
-import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/components/Providers";
-import { profile } from "@/lib/data";
-import { siteUrl } from "@/lib/site";
 
-const sans = Inter({
+// Primary grotesque-neutral sans (Helvetica Now Display equivalent).
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["300", "400", "500"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-const display = Space_Grotesk({
+// Display serif — Playfair Display: a refined, professional editorial serif.
+// Reuses the same --font-nyght CSS variable so every existing font-serif /
+// italic usage picks it up with no other edits.
+const nyght = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-display",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-nyght",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const url = siteUrl;
+const siteUrl = "https://anishkumarjha.dev";
+const description =
+  "Anish Kumar Jha — Full-Stack Engineer & AI-systems builder. I ship end-to-end products: pgvector RAG pipelines, real-time microservices, and sub-1.2s, animation-rich interfaces.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(url),
-  title: {
-    default: `${profile.name} — ${profile.role}`,
-    template: `%s — ${profile.name}`,
-  },
-  description: profile.tagline,
+  metadataBase: new URL(siteUrl),
+  title: "Anish Kumar Jha — Full-Stack Engineer",
+  description,
   keywords: [
     "Anish Kumar Jha",
-    "Full Stack Engineer",
+    "Full-Stack Engineer",
+    "AI Engineer",
+    "RAG",
     "Next.js",
-    "TypeScript",
+    "FastAPI",
     "React",
-    "AI Engineering",
+    "portfolio",
   ],
-  authors: [{ name: profile.name }],
+  authors: [{ name: "Anish Kumar Jha" }],
   openGraph: {
-    title: `${profile.name} — ${profile.role}`,
-    description: profile.tagline,
-    url,
-    siteName: profile.name,
+    title: "Anish Kumar Jha — Full-Stack Engineer",
+    description,
+    url: siteUrl,
+    siteName: "Anish Kumar Jha",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — ${profile.role}`,
-    description: profile.tagline,
+    title: "Anish Kumar Jha — Full-Stack Engineer",
+    description,
   },
-};
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0c0c" },
-  ],
 };
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${sans.variable} ${display.variable} ${mono.variable}`}
-      >
-        <Providers>{children}</Providers>
-      </body>
+    <html lang="en" className={`${inter.variable} ${nyght.variable}`}>
+      <body className="bg-canvas text-ink antialiased">{children}</body>
     </html>
   );
 }

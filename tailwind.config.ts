@@ -1,60 +1,52 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: "class",
-  content: ["./src/**/*.{ts,tsx}"],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        bg: "rgb(var(--bg) / <alpha-value>)",
-        surface: "rgb(var(--surface) / <alpha-value>)",
-        fg: "rgb(var(--fg) / <alpha-value>)",
-        muted: "rgb(var(--muted) / <alpha-value>)",
-        faint: "rgb(var(--faint) / <alpha-value>)",
-        line: "rgb(var(--line) / <alpha-value>)",
-        accent: "rgb(var(--accent) / <alpha-value>)",
-        "accent-fg": "rgb(var(--accent-fg) / <alpha-value>)",
+        // Corrected palette: near-black canvas, off-white ink, one blue accent.
+        canvas: "#050505",
+        ink: "#E1E1E1",
+        bright: "#FFFFFF",
+        accent: "#0099FF",
+        hairline: "rgba(225,225,225,0.18)",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-      },
-      fontSize: {
-        "fluid-hero": "clamp(2.75rem, 9vw, 8.5rem)",
-        "fluid-section": "clamp(1.75rem, 4vw, 3.25rem)",
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        serif: ["var(--font-nyght)", "Georgia", "serif"],
       },
       letterSpacing: {
-        tightest: "-0.045em",
+        eyebrow: "0.02em",
+        tightest: "-0.03em",
+        hero: "-0.05em",
       },
       maxWidth: {
-        content: "78rem",
-      },
-      transitionTimingFunction: {
-        smooth: "cubic-bezier(0.22, 1, 0.36, 1)",
+        shell: "1440px",
       },
       keyframes: {
-        "caret-blink": {
-          "0%, 49%": { opacity: "1" },
-          "50%, 100%": { opacity: "0" },
-        },
-        "pulse-dot": {
-          "0%, 100%": { opacity: "1", transform: "scale(1)" },
-          "50%": { opacity: "0.4", transform: "scale(0.85)" },
-        },
         marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
         },
-        "grid-fade": {
-          "0%, 100%": { opacity: "0.15" },
-          "50%": { opacity: "0.35" },
+        drift: {
+          "0%, 100%": { transform: "translate3d(0,0,0) scale(1)" },
+          "50%": { transform: "translate3d(2%, -1.5%, 0) scale(1.06)" },
+        },
+        driftSlow: {
+          "0%, 100%": { transform: "translate3d(0,0,0) scale(1.05)" },
+          "50%": { transform: "translate3d(-2.5%, 2%, 0) scale(1.12)" },
+        },
+        shimmer: {
+          "0%, 100%": { opacity: "0.5" },
+          "50%": { opacity: "1" },
         },
       },
       animation: {
-        "caret-blink": "caret-blink 1.1s steps(1) infinite",
-        "pulse-dot": "pulse-dot 2s ease-in-out infinite",
-        marquee: "marquee 32s linear infinite",
+        marquee: "marquee 30s linear infinite",
+        drift: "drift 22s ease-in-out infinite",
+        "drift-slow": "driftSlow 34s ease-in-out infinite",
+        shimmer: "shimmer 3s ease-in-out infinite",
       },
     },
   },

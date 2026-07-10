@@ -1,29 +1,38 @@
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/sections/Hero";
-import { Marquee } from "@/components/Marquee";
-import { About } from "@/components/sections/About";
-import { Experience } from "@/components/sections/Experience";
-import { Projects } from "@/components/sections/Projects";
-import { Skills } from "@/components/sections/Skills";
-import { GithubActivity } from "@/components/sections/GithubActivity";
-import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/sections/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
+import TopBar from "@/components/TopBar";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
+import Projects from "@/components/Projects";
+import Marquee from "@/components/Marquee";
+import Principles from "@/components/Principles";
+import Experience from "@/components/Experience";
+import Availability from "@/components/Availability";
+import Stats from "@/components/Stats";
+import Faq from "@/components/Faq";
+import Education from "@/components/Education";
+import ClosingStatement from "@/components/ClosingStatement";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
+    <SmoothScroll>
+      <TopBar />
       <main>
         <Hero />
-        <Marquee />
         <About />
-        <Experience />
-        <Projects />
         <Skills />
-        <GithubActivity />
-        <Contact />
+        <Projects />
+        <Marquee />
+        <Principles />
+        <Experience />
+        <Availability />
+        <Stats />
+        <Faq />
+        <Education />
+        <ClosingStatement />
       </main>
       <Footer />
-    </>
+    </SmoothScroll>
   );
 }
