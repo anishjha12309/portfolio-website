@@ -19,31 +19,55 @@ const SERIF_WORD = "Full-Stack";
 
 export default function Hero() {
   const lettersRef = useRef<HTMLSpanElement>(null);
+  const secondLineRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     const el = lettersRef.current;
-    if (!el) return;
+    const secondLine = secondLineRef.current;
+    if (!el || !secondLine) return;
 
     const letters = el.querySelectorAll<HTMLElement>("[data-letter]");
     if (prefersReduced) {
-      gsap.set(letters, { opacity: 1, y: 0, rotateX: 0 });
+      gsap.set([...letters, secondLine], {
+        opacity: 1,
+        scale: 1,
+        filter: "blur(0px)",
+      });
       return;
     }
 
+    // Cinematic blur-focus: no vertical movement — the type starts soft,
+    // slightly oversized and dim, then resolves into sharp focus.
     const ctx = gsap.context(() => {
-      gsap.from(letters, {
-        yPercent: 120,
-        opacity: 0,
-        rotateX: -60,
-        duration: 1,
-        ease: "power4.out",
-        stagger: 0.045,
-        delay: 0.15,
-      });
-    }, el);
+      gsap.fromTo(
+        letters,
+        { opacity: 0, scale: 1.04, filter: "blur(14px)" },
+        {
+          opacity: 1,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 1.2,
+          ease: "power2.out",
+          stagger: 0.035,
+          delay: 0.15,
+        }
+      );
+      gsap.fromTo(
+        secondLine,
+        { opacity: 0, scale: 1.03, filter: "blur(12px)" },
+        {
+          opacity: 1,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 1.2,
+          ease: "power2.out",
+          delay: 0.45,
+        }
+      );
+    });
 
     return () => ctx.revert();
   }, []);
@@ -125,6 +149,7 @@ export default function Hero() {
                 ))}
               </span>
               <span
+                ref={secondLineRef}
                 className="mt-1 block font-sans font-light text-ink"
                 style={{ fontSize: "clamp(2.6rem, 8.5vw, 6.5rem)" }}
               >
