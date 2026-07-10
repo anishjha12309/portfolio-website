@@ -4,10 +4,10 @@ import AtmosphereBackdrop from "./AtmosphereBackdrop";
 import { useReveal } from "@/lib/useReveal";
 
 const STATS = [
-  { value: "10k+", caption: "lines migrated to TypeScript", circled: true },
-  { value: "24%", caption: "JS bundle size reduction", circled: false },
-  { value: "95+", caption: "Lighthouse performance score", circled: true },
-  { value: "8.5", caption: "CGPA, B.Tech CSE (2026)", circled: false },
+  { value: "10k+", caption: "lines migrated to TypeScript" },
+  { value: "24%", caption: "JS bundle size reduction" },
+  { value: "95+", caption: "Lighthouse performance score" },
+  { value: "8.5", caption: "CGPA, B.Tech CSE (2026)" },
 ];
 
 const PARAGRAPHS = [
@@ -23,7 +23,7 @@ export default function Stats() {
     <section
       id="stats"
       ref={ref}
-      className="relative overflow-hidden py-28 md:py-40"
+      className="relative overflow-hidden py-20 md:py-40"
     >
       <AtmosphereBackdrop variant="stone" overlay="heavy" />
 
@@ -40,15 +40,9 @@ export default function Stats() {
         </h2>
 
         {/* Stat tiles */}
-        <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:mt-16 md:grid-cols-4 md:gap-y-14">
           {STATS.map((s) => (
             <div key={s.value} className="reveal relative">
-              {s.circled && (
-                <span
-                  aria-hidden
-                  className="absolute -left-5 -top-6 h-24 w-24 rounded-full border border-hairline"
-                />
-              )}
               <p
                 className="relative font-light leading-none tracking-hero text-bright"
                 style={{ fontSize: "clamp(3rem, 6vw, 5rem)" }}
@@ -63,7 +57,7 @@ export default function Stats() {
         </div>
 
         {/* Body paragraphs */}
-        <div className="mt-20 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-8 md:mt-20 md:grid-cols-3">
           {PARAGRAPHS.map((p, i) => (
             <p
               key={i}
@@ -75,7 +69,7 @@ export default function Stats() {
         </div>
 
         {/* Category tags */}
-        <div className="reveal mt-12 flex flex-wrap items-center gap-4 text-[14px] tracking-eyebrow text-ink/70">
+        <div className="reveal mt-10 flex flex-wrap items-center gap-4 text-[14px] tracking-eyebrow text-ink/70 md:mt-12">
           <span className="rounded-[4px] border border-hairline px-4 py-1.5">
             Public Safety Tech
           </span>

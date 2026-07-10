@@ -68,7 +68,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-canvas py-24"
+      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-canvas py-16 md:py-24"
     >
       {/* Giant background wordmark */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -145,7 +145,7 @@ export default function Projects() {
       </div>
 
       {/* Controls */}
-      <div className="shell relative z-10 mt-auto flex items-center justify-center gap-4 pb-2">
+      <div className="shell relative z-10 mt-auto flex items-center justify-center gap-4 pb-2 pt-10 md:pt-8 lg:pt-0">
         <button
           onClick={() => go(i - 1)}
           aria-label="Previous project"

@@ -30,8 +30,8 @@ export default function Principles() {
   const ref = useReveal<HTMLElement>();
 
   return (
-    <section id="principles" ref={ref} className="relative py-28 md:py-40">
-      <div className="shell grid grid-cols-1 gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+    <section id="principles" ref={ref} className="relative py-16 sm:py-24 md:py-40">
+      <div className="shell grid grid-cols-1 gap-10 md:gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         {/* Heading + visual */}
         <div>
           <p className="eyebrow reveal mb-8">

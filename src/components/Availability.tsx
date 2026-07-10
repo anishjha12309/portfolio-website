@@ -24,8 +24,8 @@ export default function Availability() {
   const ref = useReveal<HTMLElement>();
 
   return (
-    <section id="availability" ref={ref} className="relative py-24 md:py-32">
-      <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+    <section id="availability" ref={ref} className="relative py-14 sm:py-20 md:py-32">
+      <div className="shell grid grid-cols-1 gap-8 md:gap-12 lg:grid-cols-[0.85fr_1.15fr]">
         {/* Heading */}
         <div>
           <p className="eyebrow reveal mb-8">
@@ -42,7 +42,7 @@ export default function Availability() {
         </div>
 
         {/* Proposal card */}
-        <div className="reveal relative overflow-hidden rounded-[8px] border border-hairline p-8 md:p-10">
+        <div className="reveal relative overflow-hidden rounded-[8px] border border-hairline p-6 sm:p-8 md:p-10">
           <AtmosphereBackdrop variant="storm" overlay="heavy" />
           <div className="relative z-10">
             <h3 className="font-serif text-[26px] italic text-bright md:text-[30px]">

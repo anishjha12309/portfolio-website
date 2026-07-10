@@ -7,22 +7,10 @@ export default function Education() {
   const ref = useReveal<HTMLElement>();
 
   return (
-    <section id="education" ref={ref} className="relative py-24 md:py-32">
-      <div className="shell grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+    <section id="education" ref={ref} className="relative py-20 md:py-32">
+      <div className="shell grid grid-cols-1 items-center gap-8 md:gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         {/* Portrait */}
         <div className="reveal">
-          {/* Decorative navigation arrows (non-interactive, echoing reference) */}
-          <div
-            aria-hidden
-            className="mb-6 flex gap-3 text-ink/40"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline">
-              ←
-            </span>
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline">
-              →
-            </span>
-          </div>
           <div className="relative aspect-[3/4] w-full max-w-sm overflow-hidden rounded-[8px] border border-hairline">
             <Image
               src="/images/img-21.png"

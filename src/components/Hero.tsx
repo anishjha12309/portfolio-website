@@ -80,7 +80,7 @@ export default function Hero() {
       <AtmosphereBackdrop variant="sky" priority overlay="light" />
 
       {/* Upper-right micro-phrases */}
-      <div className="absolute right-6 top-[20%] z-10 text-right text-[15px] leading-[1.5] tracking-eyebrow text-ink/80 md:right-16">
+      <div className="absolute right-6 top-[20%] z-10 hidden text-right text-[15px] leading-[1.5] tracking-eyebrow text-ink/80 md:right-16 md:block">
         <p>
           <span className="font-serif italic text-bright">Backend</span> Depth
         </p>
@@ -116,7 +116,7 @@ export default function Hero() {
             {/* Left anchor group */}
             <nav
               aria-label="Section navigation"
-              className="hidden shrink-0 flex-col gap-3 text-[15px] tracking-eyebrow text-ink/85 md:flex"
+              className="hidden shrink-0 flex-col gap-3 text-[15px] tracking-eyebrow text-ink/85 lg:flex"
             >
               {LEFT_NAV.map((n) => (
                 <a key={n.label} href={n.href} className="link-underline">
@@ -157,7 +157,7 @@ export default function Hero() {
             {/* Right anchor group */}
             <nav
               aria-label="Section navigation"
-              className="hidden shrink-0 flex-col items-end gap-3 text-[15px] tracking-eyebrow text-ink/85 md:flex"
+              className="hidden shrink-0 flex-col items-end gap-3 text-[15px] tracking-eyebrow text-ink/85 lg:flex"
             >
               {RIGHT_NAV.map((n) => (
                 <a key={n.label} href={n.href} className="link-underline">

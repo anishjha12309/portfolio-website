@@ -38,15 +38,23 @@ function Track({ reverse = false }: { reverse?: boolean }) {
 
 export default function Marquee() {
   return (
-    <section
-      aria-label="Guiding principles marquee"
-      className="relative z-10 overflow-hidden bg-bright py-6"
-      style={{ transform: "rotate(-2.5deg) scale(1.04)" }}
-    >
-      <div className="flex overflow-hidden">
-        <Track />
-        <Track />
-      </div>
-    </section>
+    // overflow-x-clip clips the rotated/scaled band's horizontal bleed (so it
+    // can't create horizontal page scroll) while leaving overflow-y visible —
+    // so the tilted band's top/bottom corners still bleed off-screen and it
+    // stays a clean full-bleed slant instead of getting its corners shaved.
+    // Local to this component: does not touch html/body overflow, so the
+    // sticky + GSAP ScrollTrigger animations elsewhere are unaffected.
+    <div className="relative z-10 overflow-x-clip">
+      <section
+        aria-label="Guiding principles marquee"
+        className="overflow-hidden bg-bright py-6"
+        style={{ transform: "rotate(-2.5deg) scale(1.04)" }}
+      >
+        <div className="flex overflow-hidden">
+          <Track />
+          <Track />
+        </div>
+      </section>
+    </div>
   );
 }

@@ -40,7 +40,7 @@ export default function Experience() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="experience" ref={ref} className="relative py-28 md:py-40">
+    <section id="experience" ref={ref} className="relative py-16 sm:py-24 md:py-40">
       <div className="shell">
         {/* Centered heading */}
         <div className="mx-auto max-w-3xl text-center">
@@ -59,7 +59,7 @@ export default function Experience() {
         </div>
 
         {/* Accordion */}
-        <div className="mx-auto mt-16 max-w-3xl">
+        <div className="mx-auto mt-10 max-w-3xl md:mt-16">
           {STEPS.map((s, idx) => {
             const isOpen = open === idx;
             return (
@@ -67,7 +67,7 @@ export default function Experience() {
                 <button
                   onClick={() => setOpen(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center gap-5 py-6 text-left"
+                  className="flex w-full items-center gap-3 py-6 text-left sm:gap-5"
                 >
                   <span className="font-serif text-[15px] italic text-ink/50">
                     {String(idx + 1).padStart(2, "0")}
@@ -97,7 +97,7 @@ export default function Experience() {
                       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-7 pl-10 text-[16px] leading-[1.6] text-ink/65">
+                      <p className="max-w-2xl pb-7 pl-6 text-[16px] leading-[1.6] text-ink/65 sm:pl-10">
                         {s.body}
                       </p>
                     </motion.div>

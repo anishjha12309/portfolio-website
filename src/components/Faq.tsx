@@ -48,8 +48,8 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" ref={ref} className="relative py-28 md:py-40">
-      <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+    <section id="faq" ref={ref} className="relative py-20 md:py-40">
+      <div className="shell grid grid-cols-1 gap-10 md:gap-12 lg:grid-cols-[1.15fr_0.85fr]">
         {/* Accordion */}
         <div className="order-2 lg:order-1">
           {FAQS.map((f, idx) => {
@@ -59,10 +59,10 @@ export default function Faq() {
                 <button
                   onClick={() => setOpen(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center gap-5 py-6 text-left"
+                  className="flex w-full items-center gap-3 py-6 text-left md:gap-5"
                 >
                   <span
-                    className={`flex-1 text-[18px] tracking-tightest transition-colors md:text-[20px] ${
+                    className={`min-w-0 flex-1 text-[16px] tracking-tightest transition-colors md:text-[20px] ${
                       isOpen ? "text-bright" : "text-ink/85"
                     }`}
                   >
@@ -70,7 +70,7 @@ export default function Faq() {
                   </span>
                   <span
                     aria-hidden
-                    className={`text-[22px] text-ink/60 transition-transform duration-300 ${
+                    className={`shrink-0 text-[22px] text-ink/60 transition-transform duration-300 ${
                       isOpen ? "rotate-45" : ""
                     }`}
                   >
@@ -86,7 +86,7 @@ export default function Faq() {
                       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-7 text-[16px] leading-[1.6] text-ink/65">
+                      <p className="max-w-2xl pb-7 text-[15px] leading-[1.6] text-ink/65 md:text-[16px]">
                         {f.a}
                       </p>
                     </motion.div>
