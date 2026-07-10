@@ -99,9 +99,6 @@ export default function Hero() {
       <FloatingBadge className="left-1/2 top-[14%] -translate-x-1/2" delay={0}>
         Available for Work
       </FloatingBadge>
-      <FloatingBadge className="left-6 top-[72%] md:left-16" delay={0.6}>
-        Full-Stack Engineer
-      </FloatingBadge>
       <FloatingBadge className="right-6 top-[72%] md:right-24" delay={1.1}>
         AI Product Builder
       </FloatingBadge>

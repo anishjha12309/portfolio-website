@@ -46,7 +46,7 @@ export default function Stats() {
               {s.circled && (
                 <span
                   aria-hidden
-                  className="absolute -left-4 -top-8 h-32 w-32 rounded-full border border-hairline"
+                  className="absolute -left-5 -top-6 h-24 w-24 rounded-full border border-hairline"
                 />
               )}
               <p

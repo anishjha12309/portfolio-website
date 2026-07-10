@@ -1,0 +1,482 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - navigation "Social links" [ref=e4]:
+        - link "GitHub" [ref=e5] [cursor=pointer]:
+          - /url: https://github.com/anishjha12309
+        - link "LinkedIn" [ref=e6] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/anishkjha/
+        - link "Email" [ref=e7] [cursor=pointer]:
+          - /url: mailto:anish77jha@gmail.com
+      - generic [ref=e8]:
+        - link "Resume" [ref=e9] [cursor=pointer]:
+          - /url: /AnishResume.pdf
+        - link "Contact" [ref=e10] [cursor=pointer]:
+          - /url: mailto:anish77jha@gmail.com
+  - main [ref=e11]:
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - paragraph [ref=e14]: Backend Depth
+        - paragraph [ref=e15]: Frontend Polish
+      - generic [ref=e16]: Available for Work
+      - generic [ref=e18]: AI Product Builder
+      - generic [ref=e20]: Faridabad, India
+      - generic [ref=e24]:
+        - navigation "Section navigation" [ref=e25]:
+          - link "About" [ref=e26] [cursor=pointer]:
+            - /url: "#about"
+          - link "Skills" [ref=e27] [cursor=pointer]:
+            - /url: "#skills"
+          - link "Projects" [ref=e28] [cursor=pointer]:
+            - /url: "#projects"
+        - heading "Full-Stack Engineer" [level=1] [ref=e29]:
+          - generic "Full-Stack" [ref=e30]:
+            - generic [ref=e31]: F
+            - generic [ref=e32]: u
+            - generic [ref=e33]: l
+            - generic [ref=e34]: l
+            - generic [ref=e35]: ‑
+            - generic [ref=e36]: S
+            - generic [ref=e37]: t
+            - generic [ref=e38]: a
+            - generic [ref=e39]: c
+            - generic [ref=e40]: k
+          - generic [ref=e41]: Engineer
+        - navigation "Section navigation" [ref=e42]:
+          - link "Experience" [ref=e43] [cursor=pointer]:
+            - /url: "#experience"
+          - link "Stats" [ref=e44] [cursor=pointer]:
+            - /url: "#stats"
+          - link "Contact" [ref=e45] [cursor=pointer]:
+            - /url: "#contact"
+      - generic [ref=e47]:
+        - paragraph [ref=e49]: Anish Kumar Jha2026
+        - paragraph [ref=e50]: "I'm a full-stack engineer who ships end-to-end products — from pgvector RAG pipelines and real-time microservices to sub-1.2s, animation-rich interfaces. I believe great engineering disappears into the experience: fast, reliable, and quietly well-built."
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - img "Painterly crowd photographing a scene through a phone — technology meeting people." [ref=e55]
+        - paragraph [ref=e56]: Engineering thatdrives impact
+      - paragraph [ref=e57]:
+        - generic [ref=e58]: ✦
+        - text: My Story
+      - generic [ref=e59]:
+        - paragraph [ref=e60]: I'm a full-stack engineer and AI-systems builder who moves from idea to shipped product in weeks, not quarters. I combine modern frontend craft with backend and AI engineering — React and Next.js on one side, FastAPI, RAG pipelines, and Postgres on the other — to build products that are fast, intelligent, and dependable. Ship fast, instrument everything, iterate constantly.
+        - paragraph [ref=e61]: I believe engineering should be invisible — the interface feels instant, the pipeline just works, and the product gets out of the user's way.
+        - paragraph [ref=e62]: Engineering that drives impact
+    - generic [ref=e64]:
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - paragraph [ref=e67]:
+            - generic [ref=e68]: ✦
+            - text: My Skills
+          - heading "Built With Care, Engineered For Scale" [level=2] [ref=e69]: Built With Care, EngineeredFor Scale
+        - generic [ref=e70]:
+          - paragraph [ref=e71]: Below is what I reach for daily — the languages, frameworks, and infrastructure behind the products I ship.
+          - img "Painterly image of a translucent laptop framing an ocean cove — craft meeting the web." [ref=e73]
+      - generic [ref=e75]:
+        - link "(01) Frontend & Mobile Crafting fast, animation-rich interfaces in React, Next.js, and React Native that feel native on every device." [ref=e76] [cursor=pointer]:
+          - /url: "#projects"
+          - generic [ref=e77]: (01)
+          - generic [ref=e78]:
+            - heading "Frontend & Mobile" [level=3] [ref=e79]
+            - paragraph [ref=e80]: Crafting fast, animation-rich interfaces in React, Next.js, and React Native that feel native on every device.
+          - generic [ref=e81]: ↗
+        - link "(02) Backend & APIs Building real-time services and APIs with Node.js, FastAPI, tRPC, and Socket.IO that stay reliable under load." [ref=e82] [cursor=pointer]:
+          - /url: "#projects"
+          - generic [ref=e83]: (02)
+          - generic [ref=e84]:
+            - heading "Backend & APIs" [level=3] [ref=e85]
+            - paragraph [ref=e86]: Building real-time services and APIs with Node.js, FastAPI, tRPC, and Socket.IO that stay reliable under load.
+          - generic [ref=e87]: ↗
+        - link "(03) AI Engineering Designing RAG pipelines and multi-provider LLM systems with LangGraph, Gemini, and Claude for real product use cases." [ref=e88] [cursor=pointer]:
+          - /url: "#projects"
+          - generic [ref=e89]: (03)
+          - generic [ref=e90]:
+            - heading "AI Engineering" [level=3] [ref=e91]
+            - paragraph [ref=e92]: Designing RAG pipelines and multi-provider LLM systems with LangGraph, Gemini, and Claude for real product use cases.
+          - generic [ref=e93]: ↗
+        - link "(04) Data & Infrastructure Architecting PostgreSQL, pgvector, and Docker-based infrastructure that scales cleanly from prototype to production." [ref=e94] [cursor=pointer]:
+          - /url: "#projects"
+          - generic [ref=e95]: (04)
+          - generic [ref=e96]:
+            - heading "Data & Infrastructure" [level=3] [ref=e97]
+            - paragraph [ref=e98]: Architecting PostgreSQL, pgvector, and Docker-based infrastructure that scales cleanly from prototype to production.
+          - generic [ref=e99]: ↗
+    - generic [ref=e101]:
+      - generic: CODECONTEXT
+      - generic [ref=e102]:
+        - paragraph [ref=e103]:
+          - generic [ref=e104]: ✦
+          - text: Selected Work
+        - paragraph [ref=e105]: 01 / 03
+      - generic [ref=e108]:
+        - link "CodeContext — RAG-based code intelligence engine for talking to repositories, with multi-provider LLM routing and credit-based billing." [ref=e109] [cursor=pointer]:
+          - /url: https://code-context.vercel.app/
+          - generic [ref=e110]:
+            - generic [ref=e111]:
+              - generic [ref=e115]: codecontext.app
+              - generic [ref=e116]: ↗
+            - img "CodeContext — Talk to any repository" [ref=e118]
+        - generic [ref=e119]:
+          - generic [ref=e120]:
+            - heading "CodeContext" [level=3] [ref=e121]
+            - paragraph [ref=e122]: Dec 2025 — RAG-based code intelligence engine for talking to repositories, with multi-provider LLM routing and credit-based billing.
+          - generic [ref=e123]:
+            - generic [ref=e124]: RAG
+            - generic [ref=e125]: Next.js
+            - generic [ref=e126]: Full-Stack
+      - generic [ref=e127]:
+        - button "Previous project" [ref=e128] [cursor=pointer]: ←
+        - button "Next project" [ref=e129] [cursor=pointer]: →
+    - region "Guiding principles marquee" [ref=e130]:
+      - generic [ref=e131]:
+        - generic [ref=e132]:
+          - generic [ref=e133]:
+            - generic [ref=e134]:
+              - text: Ship Products,
+              - generic [ref=e135]: Not Just Prototypes
+            - generic [ref=e136]: ◎
+          - generic [ref=e137]:
+            - generic [ref=e138]:
+              - text: Engineer Systems,
+              - generic [ref=e139]: Not Just Screens
+            - generic [ref=e140]: ◎
+          - generic [ref=e141]:
+            - generic [ref=e142]:
+              - text: I Build the Pipeline,
+              - generic [ref=e143]: You Get the Insight
+            - generic [ref=e144]: ◎
+          - generic [ref=e145]:
+            - generic [ref=e146]: I Shape Real-Time Experiences
+            - generic [ref=e147]: ◎
+          - generic [ref=e148]:
+            - generic [ref=e149]:
+              - text: Code Beyond Features,
+              - generic [ref=e150]: Create Impact
+            - generic [ref=e151]: ◎
+          - generic [ref=e152]:
+            - generic [ref=e153]:
+              - text: Ship Products,
+              - generic [ref=e154]: Not Just Prototypes
+            - generic [ref=e155]: ◎
+          - generic [ref=e156]:
+            - generic [ref=e157]:
+              - text: Engineer Systems,
+              - generic [ref=e158]: Not Just Screens
+            - generic [ref=e159]: ◎
+          - generic [ref=e160]:
+            - generic [ref=e161]:
+              - text: I Build the Pipeline,
+              - generic [ref=e162]: You Get the Insight
+            - generic [ref=e163]: ◎
+          - generic [ref=e164]:
+            - generic [ref=e165]: I Shape Real-Time Experiences
+            - generic [ref=e166]: ◎
+          - generic [ref=e167]:
+            - generic [ref=e168]:
+              - text: Code Beyond Features,
+              - generic [ref=e169]: Create Impact
+            - generic [ref=e170]: ◎
+        - generic [ref=e171]:
+          - generic [ref=e172]:
+            - generic [ref=e173]:
+              - text: Ship Products,
+              - generic [ref=e174]: Not Just Prototypes
+            - generic [ref=e175]: ◎
+          - generic [ref=e176]:
+            - generic [ref=e177]:
+              - text: Engineer Systems,
+              - generic [ref=e178]: Not Just Screens
+            - generic [ref=e179]: ◎
+          - generic [ref=e180]:
+            - generic [ref=e181]:
+              - text: I Build the Pipeline,
+              - generic [ref=e182]: You Get the Insight
+            - generic [ref=e183]: ◎
+          - generic [ref=e184]:
+            - generic [ref=e185]: I Shape Real-Time Experiences
+            - generic [ref=e186]: ◎
+          - generic [ref=e187]:
+            - generic [ref=e188]:
+              - text: Code Beyond Features,
+              - generic [ref=e189]: Create Impact
+            - generic [ref=e190]: ◎
+          - generic [ref=e191]:
+            - generic [ref=e192]:
+              - text: Ship Products,
+              - generic [ref=e193]: Not Just Prototypes
+            - generic [ref=e194]: ◎
+          - generic [ref=e195]:
+            - generic [ref=e196]:
+              - text: Engineer Systems,
+              - generic [ref=e197]: Not Just Screens
+            - generic [ref=e198]: ◎
+          - generic [ref=e199]:
+            - generic [ref=e200]:
+              - text: I Build the Pipeline,
+              - generic [ref=e201]: You Get the Insight
+            - generic [ref=e202]: ◎
+          - generic [ref=e203]:
+            - generic [ref=e204]: I Shape Real-Time Experiences
+            - generic [ref=e205]: ◎
+          - generic [ref=e206]:
+            - generic [ref=e207]:
+              - text: Code Beyond Features,
+              - generic [ref=e208]: Create Impact
+            - generic [ref=e209]: ◎
+    - generic [ref=e211]:
+      - generic [ref=e212]:
+        - paragraph [ref=e213]:
+          - generic [ref=e214]: ✦
+          - text: My Principles
+        - heading "My Engineering Compass" [level=2] [ref=e215]: My EngineeringCompass
+        - img "Painterly scene of navigators studying a map — a metaphor for engineering direction." [ref=e217]
+      - generic [ref=e219]:
+        - generic [ref=e220]:
+          - heading "Own the Full Pipeline" [level=3] [ref=e221]
+          - paragraph [ref=e222]: I don't just write endpoints or components — I own the whole path data takes, from ingestion and retrieval to the pixel it renders in. That end-to-end view is what catches the bugs a narrower role would miss.
+        - generic [ref=e223]:
+          - heading "Performance Is a Feature" [level=3] [ref=e224]
+          - paragraph [ref=e225]: Sub-1.2s load times, a 24% bundle-size cut, a 1.1s drop in Time to Interactive — these aren't afterthoughts, they're deliverables. Every product I ship gets measured, not just shipped.
+        - generic [ref=e226]:
+          - heading "AI With Guardrails" [level=3] [ref=e227]
+          - paragraph [ref=e228]: Multi-provider failover, quota tracking, rate-limit-aware retries — I treat LLMs as unreliable infrastructure, not magic. Real systems need a fallback plan for when a provider hits its limit.
+        - generic [ref=e229]:
+          - heading "Ship, Then Iterate" [level=3] [ref=e230]
+          - paragraph [ref=e231]: I'd rather have a working version in front of real users this week than a perfect one next quarter. Momentum compounds — each shipped project taught me something the next one needed.
+    - generic [ref=e233]:
+      - generic [ref=e234]:
+        - paragraph [ref=e235]:
+          - generic [ref=e236]: ✦
+          - text: My Work Plan
+        - heading "How I Actually Got Here, In 7 Steps" [level=2] [ref=e237]
+      - generic [ref=e238]:
+        - generic [ref=e239]:
+          - button "01 2022 — Started B.Tech CSE" [expanded] [ref=e240] [cursor=pointer]:
+            - generic [ref=e241]: "01"
+            - generic [ref=e242]: 2022 — Started B.Tech CSE
+            - generic [ref=e243]: +
+          - paragraph [ref=e245]: Began a Computer Science & Engineering degree at Maharaja Agrasen Institute of Technology, Delhi.
+        - button "02 Jun 2024 — Software Developer Intern, TBP Labs" [ref=e247] [cursor=pointer]:
+          - generic [ref=e248]: "02"
+          - generic [ref=e249]: Jun 2024 — Software Developer Intern, TBP Labs
+          - generic [ref=e250]: +
+        - button "03 2024–2025 — TypeScript Migration & Workflow Builder" [ref=e252] [cursor=pointer]:
+          - generic [ref=e253]: "03"
+          - generic [ref=e254]: 2024–2025 — TypeScript Migration & Workflow Builder
+          - generic [ref=e255]: +
+        - button "04 Nov 2025 — Vibe Analyzer" [ref=e257] [cursor=pointer]:
+          - generic [ref=e258]: "04"
+          - generic [ref=e259]: Nov 2025 — Vibe Analyzer
+          - generic [ref=e260]: +
+        - button "05 Dec 2025 — CodeContext" [ref=e262] [cursor=pointer]:
+          - generic [ref=e263]: "05"
+          - generic [ref=e264]: Dec 2025 — CodeContext
+          - generic [ref=e265]: +
+        - button "06 Jan 2026 — Full Stack Intern, WiredLeap" [ref=e267] [cursor=pointer]:
+          - generic [ref=e268]: "06"
+          - generic [ref=e269]: Jan 2026 — Full Stack Intern, WiredLeap
+          - generic [ref=e270]: +
+        - button "07 May 2026 — Reflect, and Graduating" [ref=e272] [cursor=pointer]:
+          - generic [ref=e273]: "07"
+          - generic [ref=e274]: May 2026 — Reflect, and Graduating
+          - generic [ref=e275]: +
+        - paragraph [ref=e277]: This timeline is how I actually learned — by shipping. Performance lessons from Phloz shaped the dashboards at WiredLeap; that dashboard work fed directly into the RAG architecture behind CodeContext. Every step built the next one.
+        - link "Let's Build the Next Step ↗" [ref=e279] [cursor=pointer]:
+          - /url: mailto:anish77jha@gmail.com
+          - text: Let's Build the Next Step
+          - generic [ref=e280]: ↗
+    - generic [ref=e282]:
+      - generic [ref=e283]:
+        - paragraph [ref=e284]:
+          - generic [ref=e285]: ✦
+          - text: No Fixed Hours
+        - heading "Full-Time Ready, Immediately Available" [level=2] [ref=e286]
+      - generic [ref=e288]:
+        - heading "What Working With Me Looks Like" [level=3] [ref=e289]
+        - paragraph [ref=e290]: I plug in fast — clear priorities, direct communication, and a bias toward shipping over discussing. Here's what that looks like in practice.
+        - list [ref=e291]:
+          - listitem [ref=e292]:
+            - generic [ref=e293]: ✓
+            - text: End-to-end product ownership
+          - listitem [ref=e294]:
+            - generic [ref=e295]: ✓
+            - text: RAG & LLM pipeline design
+          - listitem [ref=e296]:
+            - generic [ref=e297]: ✓
+            - text: Real-time dashboard engineering
+          - listitem [ref=e298]:
+            - generic [ref=e299]: ✓
+            - text: Next.js & React Native builds
+          - listitem [ref=e300]:
+            - generic [ref=e301]: ✓
+            - text: API & microservice architecture
+          - listitem [ref=e302]:
+            - generic [ref=e303]: ✓
+            - text: PostgreSQL & pgvector modeling
+          - listitem [ref=e304]:
+            - generic [ref=e305]: ✓
+            - text: Performance optimization & profiling
+          - listitem [ref=e306]:
+            - generic [ref=e307]: ✓
+            - text: Large-scale TypeScript migrations
+          - listitem [ref=e308]:
+            - generic [ref=e309]: ✓
+            - text: Docker-based deployment setups
+          - listitem [ref=e310]:
+            - generic [ref=e311]: ✓
+            - text: Auth & billing integration
+          - listitem [ref=e312]:
+            - generic [ref=e313]: ✓
+            - text: Cross-team collaboration
+          - listitem [ref=e314]:
+            - generic [ref=e315]: ✓
+            - text: Documentation & clean handover
+          - listitem [ref=e316]:
+            - generic [ref=e317]: ✓
+            - text: Fast iteration cycles
+          - listitem [ref=e318]:
+            - generic [ref=e319]: ✓
+            - text: Remote-first, async-friendly communication
+        - paragraph [ref=e320]: Open to full-time, contract, and internship-to-hire roles — available immediately, remote or based in Faridabad, India.
+        - link "Contact Me ↗" [ref=e321] [cursor=pointer]:
+          - /url: mailto:anish77jha@gmail.com
+          - text: Contact Me
+          - generic [ref=e322]: ↗
+    - generic [ref=e324]:
+      - paragraph [ref=e325]:
+        - generic [ref=e326]: ✦
+        - text: My Results
+      - heading "The Numbers Behind the Work" [level=2] [ref=e327]
+      - generic [ref=e328]:
+        - generic [ref=e329]:
+          - paragraph [ref=e331]: 10k+
+          - paragraph [ref=e332]: lines migrated to TypeScript
+        - generic [ref=e333]:
+          - paragraph [ref=e334]: 24%
+          - paragraph [ref=e335]: JS bundle size reduction
+        - generic [ref=e336]:
+          - paragraph [ref=e338]: 95+
+          - paragraph [ref=e339]: Lighthouse performance score
+        - generic [ref=e340]:
+          - paragraph [ref=e341]: "8.5"
+          - paragraph [ref=e342]: CGPA, B.Tech CSE (2026)
+      - generic [ref=e343]:
+        - paragraph [ref=e344]: Across two internships and three shipped side-projects, I've worked on OSINT surveillance tooling, public-safety dashboards, marketing platforms, and AI research products — different industries, same habit of measuring what I ship.
+        - paragraph [ref=e345]: "I gravitate toward the intersection of AI and real-time systems: pipelines that process live data, dashboards that render it instantly, and interfaces that stay fast under real load."
+        - paragraph [ref=e346]: I'm still growing — every internship and every side project has raised the bar on what “done” means to me.
+      - generic [ref=e347]:
+        - generic [ref=e348]: Public Safety Tech
+        - generic [ref=e349]: AI Products
+    - generic [ref=e351]:
+      - generic [ref=e352]:
+        - button "What kind of engineering experience do you have?" [ref=e354] [cursor=pointer]:
+          - generic [ref=e356]: +
+        - button "What do you need from me to scope a project?" [ref=e358] [cursor=pointer]:
+          - generic [ref=e360]: +
+        - button "How fast can you ramp up on a new codebase?" [ref=e362] [cursor=pointer]:
+          - generic [ref=e364]: +
+        - button "How do you like to communicate on a team?" [ref=e366] [cursor=pointer]:
+          - generic [ref=e368]: +
+        - button "Are you looking for full-time, contract, or internship roles?" [ref=e370] [cursor=pointer]:
+          - generic [ref=e372]: +
+        - button "Do you take feedback and iterate quickly?" [ref=e374] [cursor=pointer]:
+          - generic [ref=e376]: +
+        - button "Can I see your code?" [ref=e378] [cursor=pointer]:
+          - generic [ref=e380]: +
+        - button "Do you only work on AI projects, or plain full-stack work too?" [ref=e382] [cursor=pointer]:
+          - generic [ref=e384]: +
+        - button "How can I get in touch?" [ref=e386] [cursor=pointer]:
+          - generic [ref=e388]: +
+      - generic [ref=e391]:
+        - paragraph [ref=e392]:
+          - generic [ref=e393]: ✦
+          - text: My Answers
+        - heading "Frequently Asked Questions" [level=2] [ref=e394]: FrequentlyAsked Questions
+        - generic [ref=e395]:
+          - paragraph [ref=e396]: I've answered common questions here. For anything else, reach out directly — I'm happy to help.
+          - link "Contact Me ↗" [ref=e397] [cursor=pointer]:
+            - /url: mailto:anish77jha@gmail.com
+            - text: Contact Me
+            - generic [ref=e398]: ↗
+    - generic [ref=e400]:
+      - generic [ref=e401]:
+        - generic [ref=e402]:
+          - generic [ref=e403]: ←
+          - generic [ref=e404]: →
+        - img "Painterly portrait of a craftsperson at rest in a workshop." [ref=e406]
+      - generic [ref=e407]:
+        - paragraph [ref=e408]:
+          - generic [ref=e409]: ✦
+          - text: My Foundation
+        - blockquote [ref=e410]: “Four years of CSE taught me the fundamentals; three internships and a handful of side-projects taught me how to actually ship. The degree gave me the theory — the projects gave me the instincts.”
+        - paragraph [ref=e411]: B.Tech, Computer Science & Engineering — Maharaja Agrasen Institute of Technology, Rohini, Delhi · CGPA 8.5 · 2022–2026
+    - region "Closing statement" [ref=e412]:
+      - paragraph [ref=e415]:
+        - generic [ref=e416]: From
+        - generic [ref=e418]: pipeline
+        - generic [ref=e420]: to
+        - generic [ref=e422]: pixel
+        - generic [ref=e424]: —
+        - generic [ref=e426]: I
+        - generic [ref=e428]: build
+        - generic [ref=e430]: products
+        - generic [ref=e432]: that
+        - generic [ref=e434]: ship.
+        - generic [ref=e436]: Fast.
+        - generic [ref=e438]: Reliable.
+        - generic [ref=e440]: Measured.
+        - generic [ref=e442]: RAG
+        - generic [ref=e444]: systems,
+        - generic [ref=e446]: real-time
+        - generic [ref=e448]: dashboards,
+        - generic [ref=e450]: interfaces
+        - generic [ref=e452]: with
+        - generic [ref=e454]: soul.
+        - generic [ref=e456]: Performance,
+        - generic [ref=e458]: clarity,
+        - generic [ref=e460]: and
+        - generic [ref=e462]: results.
+  - contentinfo [ref=e464]:
+    - generic [ref=e465]:
+      - navigation "Social links" [ref=e466]:
+        - link "GitHub" [ref=e467] [cursor=pointer]:
+          - /url: https://github.com/anishjha12309
+        - link "LinkedIn" [ref=e468] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/anishkjha/
+        - link "Email" [ref=e469] [cursor=pointer]:
+          - /url: mailto:anish77jha@gmail.com
+      - navigation "Section navigation" [ref=e470]:
+        - link "About" [ref=e471] [cursor=pointer]:
+          - /url: "#about"
+        - link "Skills" [ref=e472] [cursor=pointer]:
+          - /url: "#skills"
+        - link "Projects" [ref=e473] [cursor=pointer]:
+          - /url: "#projects"
+        - link "Experience" [ref=e474] [cursor=pointer]:
+          - /url: "#experience"
+        - link "Stats" [ref=e475] [cursor=pointer]:
+          - /url: "#stats"
+        - link "Contact" [ref=e476] [cursor=pointer]:
+          - /url: mailto:anish77jha@gmail.com
+    - generic [ref=e479]:
+      - paragraph [ref=e480]: Full-Stack Engineering,
+      - heading "Let's build something real" [level=2] [ref=e481]
+      - paragraph [ref=e482]: That ships.
+      - link "Contact ↗" [ref=e483] [cursor=pointer]:
+        - /url: mailto:anish77jha@gmail.com
+        - text: Contact
+        - generic [ref=e484]: ↗
+    - generic [ref=e486]:
+      - generic [ref=e487]:
+        - link "anish77jha@gmail.com" [ref=e488] [cursor=pointer]:
+          - /url: mailto:anish77jha@gmail.com
+        - paragraph [ref=e489]: Available for work — Faridabad, Haryana, India
+      - generic [ref=e490]:
+        - link "Resume ↗" [ref=e491] [cursor=pointer]:
+          - /url: /AnishResume.pdf
+          - text: Resume
+          - generic [ref=e492]: ↗
+        - paragraph [ref=e493]: © 2026 Anish Kumar Jha. All Rights Reserved.
+  - button "Open Next.js Dev Tools" [ref=e499] [cursor=pointer]
+  - alert [ref=e503]

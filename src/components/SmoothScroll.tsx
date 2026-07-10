@@ -40,6 +40,22 @@ export default function SmoothScroll({
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
+    // Route in-page anchor clicks through Lenis so they ease into place
+    // instead of doing a native instant jump.
+    const onAnchorClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement)?.closest?.(
+        'a[href^="#"]'
+      ) as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const hash = anchor.getAttribute("href");
+      if (!hash || hash === "#") return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target as HTMLElement);
+    };
+    document.addEventListener("click", onAnchorClick);
+
     // Refresh once fonts/layout settle so triggers use final positions.
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
@@ -48,6 +64,7 @@ export default function SmoothScroll({
     return () => {
       gsap.ticker.remove(raf);
       lenis.destroy();
+      document.removeEventListener("click", onAnchorClick);
       window.removeEventListener("load", refresh);
       clearTimeout(t);
     };
