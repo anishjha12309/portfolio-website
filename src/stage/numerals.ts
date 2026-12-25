@@ -231,6 +231,10 @@ void main() {
     this.mesh.scale.set(band.width, band.height + pad, 1);
   }
 
+  compile(renderer: THREE.WebGLRenderer) {
+    return renderer.compileAsync(this.composer, this.camera, new THREE.Scene());
+  }
+
   /** Moves the letters up or down from their resting place. */
   lift(by: number) {
     this.uniforms.uBand.value.y = this.band.y + by;

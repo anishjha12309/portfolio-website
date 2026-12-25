@@ -56,6 +56,7 @@ export default function Journey() {
     let slow = 0;
     let wave = -1;
     let drawn = "";
+    let settled = Infinity;
 
     const on = <K extends keyof WindowEventMap>(type: K, run: (event: WindowEventMap[K]) => void) => {
       window.addEventListener(type, run, { passive: true });
@@ -118,8 +119,9 @@ export default function Journey() {
       if (root.dataset.bar !== tone) root.dataset.bar = tone;
 
       if (!stage || !ready || covered) return;
+      // The next scenes load once the reader sets off, or after a quiet moment.
       const next = Math.floor(t * 4);
-      if (next !== wave) {
+      if (next !== wave && (t > 0 || now > settled + 2500)) {
         wave = next;
         void stage.prepare(t + 0.6);
       }
@@ -159,6 +161,7 @@ export default function Journey() {
         await stage.prepare(t);
         if (ended) return;
         ready = true;
+        settled = performance.now();
         root.dataset.stage = "on";
       } catch {
         root.dataset.stage = "off";
@@ -181,7 +184,8 @@ export default function Journey() {
     cleanups.push(() => box?.removeEventListener("webglcontextlost", lost));
 
     frame = requestAnimationFrame(tick);
-    void start();
+    const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 200));
+    idle(() => void (ended || start()), { timeout: 1500 });
     return () => {
       ended = true;
       cancelAnimationFrame(frame);
@@ -199,7 +203,7 @@ export default function Journey() {
         <source media="(max-aspect-ratio: 9/10)" srcSet="/plates/poster-tall.avif" type="image/avif" />
         <source media="(max-aspect-ratio: 9/10)" srcSet="/plates/poster-tall.webp" />
         <source srcSet="/plates/poster-wide.avif" type="image/avif" />
-        <img className={styles.poster} src="/plates/poster-wide.webp" alt="" fetchPriority="high" decoding="async" />
+        <img className={styles.poster} src="/plates/poster-wide.webp" width={1920} height={1200} alt="" fetchPriority="high" decoding="async" />
       </picture>
       <canvas ref={canvas} className={styles.canvas} />
     </div>

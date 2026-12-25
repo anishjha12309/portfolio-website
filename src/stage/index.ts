@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { direct, ramp } from "@/journey/director";
 import { color, shared } from "./common";
-import { createMachine } from "./machine";
+import { createMachine, type Machine } from "./machine";
 import { loadCaps, Numerals } from "./numerals";
 import { Plate, type PlateName } from "./plates";
 import { createSky, skyUniforms } from "./sky";
@@ -83,7 +83,7 @@ export class Stage {
   private readonly lens = new THREE.PerspectiveCamera(22, 1, 1, 60);
   private readonly plates = {} as Record<Name, Plate>;
   private readonly sky = createSky();
-  private readonly machine;
+  private machine!: Machine;
   private readonly shadow;
   private numerals!: Numerals;
   private place = arrange(1.6);
@@ -112,16 +112,30 @@ export class Stage {
   } as const;
 
   static async create(canvas: HTMLCanvasElement, options: { low: boolean; still: boolean; name: string[]; nameTall: string[] }) {
+    // Built in steps with pauses between them, so the page keeps answering while the scene starts.
+    const pause = () => new Promise<void>((done) => setTimeout(done));
     await loadCaps();
-    return new Stage(canvas, options);
+    const stage = new Stage(canvas, options);
+    await pause();
+    stage.machine = createMachine(options.low ? "low" : "high");
+    stage.middle.add(stage.machine.object);
+    await pause();
+    stage.numerals = new Numerals(4);
+    stage.back.add(stage.numerals.mesh);
+    await pause();
+    await Promise.all([
+      stage.renderer.compileAsync(stage.back, stage.flat),
+      stage.renderer.compileAsync(stage.middle, stage.lens),
+      stage.renderer.compileAsync(stage.front, stage.flat),
+      stage.numerals.compile(stage.renderer),
+    ]);
+    return stage;
   }
 
   private constructor(canvas: HTMLCanvasElement, private readonly options: { low: boolean; still: boolean; name: string[]; nameTall: string[] }) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
     this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
     this.renderer.autoClear = false;
-    this.machine = createMachine(options.low ? "low" : "high");
-    this.middle.add(this.machine.object);
     this.back.add(this.sky);
 
     for (const name of Object.keys(PLATES) as Name[]) {
@@ -131,9 +145,6 @@ export class Stage {
       (order >= 20 ? this.front : this.back).add(plate.mesh);
     }
     for (const name of ["room", "guests", "watchett"] as const) this.plates[name].tint(this.tones.gaslight[0], this.tones.gaslight[1]);
-
-    this.numerals = new Numerals(4);
-    this.back.add(this.numerals.mesh);
 
     this.shadow = new THREE.Mesh(
       new THREE.PlaneGeometry(3.7, 2.5).rotateX(-Math.PI / 2),

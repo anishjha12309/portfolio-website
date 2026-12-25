@@ -58,10 +58,11 @@ HTML = {
     "cavern-codecontext": ("cavern-codecontext", "under", 1800, {}),
     "palace": ("palace", "celadon", 2200, {}),
     "well": ("well", "gold", 720, {"trim": True}),
-    "strata": ("strata", "under", 2172, {}),
     "flowers": ("flowers", "bone", 720, {"trim": True}),
     "crab": ("crab", "red", 1100, {"trim": True}),
 }
+# The strip of turf in the projects section: daylight above the sod line, underground colors below.
+TURF = {"raw": "strata", "height": 224, "sod": 0.076}
 JARS = ("jar-books", "jar-quartz", "jar-engine", "jar-matches")
 
 
@@ -171,6 +172,15 @@ def main():
                 t, b, l, r = box(cover)
                 ink, cover = ink[t:b, l:r], cover[t:b, l:r]
             save_html(name, ink, cover, era, w)
+    if want("turf", TURF["raw"]):
+        ink, cover = separate(raw / f"{TURF['raw']}.png")
+        ink = fit(ink, round(TURF["height"] * ink.shape[1] / ink.shape[0]))
+        day, under = (print_plate(ink, np.ones_like(ink), era)[..., :3] for era in ("gold", "under"))
+        sod = round(TURF["sod"] * ink.shape[0])
+        strip = np.vstack([day[:sod], under[sod:]])
+        # Followed by its mirror image, so the strip repeats without a seam.
+        Image.fromarray(np.hstack([strip, strip[:, ::-1]])).save(OUT / "turf.webp", quality=82, method=6)
+        print("turf.webp", (OUT / "turf.webp").stat().st_size // 1024, "KB")
     if want("jars", "jars"):
         ink, cover = separate(raw / "jars.png")
         for s, (l, r) in zip(JARS, split(cover, 4)):

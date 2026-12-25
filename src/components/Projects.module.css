@@ -4,12 +4,6 @@
   color: var(--golden-ink);
 }
 
-.defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
 .walk {
   --soil: clamp(4.5rem, 10vw, 6.5rem);
 }
@@ -147,48 +141,16 @@
   margin-bottom: -0.5rem;
 }
 
+.turf,
+.ground {
+  background: url("/plates/turf.webp") repeat-x 0 0 / auto var(--soil);
+}
+
 .turf {
   position: relative;
   z-index: 1;
-  display: flex;
   height: var(--soil);
   margin-top: calc(var(--soil) * -0.07);
-  overflow: clip;
-}
-
-.tile {
-  position: relative;
-  flex: none;
-  width: calc(var(--soil) * 3);
-  height: var(--soil);
-  margin-right: -1px;
-}
-
-.tile:nth-child(even) {
-  transform: scaleX(-1);
-}
-
-.soil,
-.grass {
-  position: absolute;
-  inset: 0 0 auto;
-}
-
-.soil img,
-.grass img {
-  width: 100%;
-  height: var(--soil);
-}
-
-/* The sod line sits 7% down the plate, so everything above it is sky and grass. */
-.soil {
-  clip-path: inset(7.6% 0 0 0);
-}
-
-.grass {
-  height: calc(var(--soil) * 0.078);
-  overflow: hidden;
-  filter: url("#projects-daylight");
 }
 
 .hall {
@@ -311,7 +273,7 @@
   }
 
   .ground {
-    display: flex;
+    display: block;
     position: absolute;
     z-index: 1;
     top: calc(var(--ground) - var(--soil) * 0.07);
@@ -319,7 +281,6 @@
     width: 100%;
     /* The plate is solid ink below this, and text starts there. */
     height: calc(var(--soil) * 0.8);
-    overflow: clip;
   }
 
   .turf {
@@ -382,6 +343,7 @@
   }
 
   .below .words {
+    font-size: clamp(1.0625rem, 2svh, 1.25rem);
     gap: clamp(0.5rem, 1.4svh, 0.875rem);
     padding-top: calc(var(--soil) * 0.86);
   }

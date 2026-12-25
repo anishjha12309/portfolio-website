@@ -32,23 +32,6 @@ const art: Record<Project["id"], { shots: Shot[]; depth: number }> = {
   codecontext: { shots: [{ src: codecontextScreen, alt: "CodeContext screen" }], depth: 0.14 },
 };
 
-function Turf({ tiles, className }: { tiles: number; className: string }) {
-  return (
-    <div className={className} aria-hidden="true">
-      {Array.from({ length: tiles }, (_, i) => (
-        <span key={i} className={styles.tile}>
-          {/* The second copy recolors the grass above the sod line into the daylight pair. */}
-          {[styles.soil, styles.grass].map((layer) => (
-            <span key={layer} className={layer}>
-              <Image src="/plates/strata.webp" alt="" width={2172} height={724} sizes="400px" />
-            </span>
-          ))}
-        </span>
-      ))}
-    </div>
-  );
-}
-
 function Panel({ project, first }: { project: Project; first: boolean }) {
   const { shots, depth } = art[project.id];
   const vars = {
@@ -102,7 +85,7 @@ function Panel({ project, first }: { project: Project; first: boolean }) {
         </div>
       </div>
 
-      <Turf tiles={6} className={styles.turf} />
+      <div className={styles.turf} aria-hidden="true" />
 
       <div className={styles.below} data-bar="under">
         {first && <p className={`${styles.sign} ${styles.signBelow}`}>{projectsIntro.below}</p>}
@@ -131,17 +114,11 @@ function Panel({ project, first }: { project: Project; first: boolean }) {
 export default function Projects() {
   return (
     <section id="projects" className={styles.section} data-cover aria-labelledby="projects-title">
-      <svg className={styles.defs} aria-hidden="true" focusable="false">
-        {/* Maps the underground paper and ink of the turf plate onto the golden pair. */}
-        <filter id="projects-daylight" colorInterpolationFilters="sRGB">
-          <feColorMatrix type="matrix" values="1.005 0 0 0 0.098  0 0.925 0 0 0.109  0 0 0.775 0 0.026  0 0 0 1 0" />
-        </filter>
-      </svg>
       <ProjectsWalk>
         <header className={styles.intro}>
           <h2 id="projects-title">{projectsIntro.title}</h2>
         </header>
-        <Turf tiles={44} className={styles.ground} />
+        <div className={styles.ground} aria-hidden="true" />
         {projects.map((project, i) => (
           <Panel key={project.id} project={project} first={i === 0} />
         ))}
