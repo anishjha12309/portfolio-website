@@ -205,12 +205,12 @@ void main() {
     );
   }
 
-  /** Fetches the plates needed soon. Resolves when the first scene can be shown. */
+  /** Fetches the plates needed by T. A plate that fails is left out of the picture. */
   prepare(t: number) {
     const jobs = WAVES.filter(([from]) => t >= from).flatMap(([, names]) =>
       names.map((name) => this.plates[name].load(this.plates[name].mesh.scale.x * this.height * this.dpr || this.width * this.dpr, this.renderer)),
     );
-    return Promise.all(jobs);
+    return Promise.allSettled(jobs);
   }
 
   render({ t, pointer, quiet, today }: Input, elapsed: number) {

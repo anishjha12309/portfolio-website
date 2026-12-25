@@ -12,6 +12,8 @@
 
 .about {
   max-width: 21rem;
+  /* Also clears the head of the guest sitting right behind the words. */
+  padding-top: 2.25rem;
   display: grid;
   gap: 0.5rem;
 }
@@ -107,6 +109,7 @@
 
   .about {
     max-width: none;
+    padding-top: 0;
     text-align: center;
     justify-items: center;
   }

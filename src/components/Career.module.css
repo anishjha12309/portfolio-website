@@ -22,6 +22,8 @@
   font-size: var(--title-m);
   margin-bottom: 0.4rem;
   outline: none;
+  /* Where links to it land: well into view, with the scene around it. */
+  scroll-margin-top: 30vh;
 }
 
 .stop h3 {

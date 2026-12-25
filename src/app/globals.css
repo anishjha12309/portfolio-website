@@ -69,7 +69,6 @@
     color-scheme: only light;
     background: var(--gaslight-ink);
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: var(--bar);
   }
 
   body {
@@ -114,6 +113,10 @@
     outline: 2px solid currentColor;
     outline-offset: 4px;
     border-radius: 2px;
+  }
+
+  section:focus {
+    outline: none;
   }
 
   ::selection {

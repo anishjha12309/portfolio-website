@@ -113,7 +113,7 @@ function Panel({ project, first }: { project: Project; first: boolean }) {
 
 export default function Projects() {
   return (
-    <section id="projects" className={styles.section} data-cover aria-labelledby="projects-title">
+    <section id="projects" tabIndex={-1} className={styles.section} data-cover aria-labelledby="projects-title">
       <ProjectsWalk>
         <header className={styles.intro}>
           <h2 id="projects-title">{projectsIntro.title}</h2>

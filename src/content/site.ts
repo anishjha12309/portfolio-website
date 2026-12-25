@@ -59,7 +59,7 @@ export const jobs: Job[] = [
     id: "wiredleap",
     year: 2026,
     title: "Full Stack Intern",
-    org: "WiredLeap Technology",
+    org: "Wiredleap Technology",
     dates: "January to April 2026",
     place: "Remote",
     points: [
@@ -76,10 +76,10 @@ export const jobs: Job[] = [
     place: "Remote",
     intro: "I'm the only engineer on two Android apps, a CMS and the website. I also own the Play releases and paid acquisition.",
     points: [
-      "Built and shipped Arul, and launched Daily Passbook alone. Both are among the projects ahead.",
+      "Built and shipped Arul, and launched Daily Passbook alone. Both are described under Projects.",
       "Ran Google and Meta ads in 4 Indian languages at ₹85–95 per trial, against a target of ₹100.",
       "Built the CMS behind all of Arul's content with Hono and HTMX, and the company site with Astro.",
-      "Review, test and build features for Shubh and Noor, the studio's top-earning apps.",
+      "Review, test and build features for Shubh and Noor, HSR Utility's top-earning apps.",
     ],
   },
 ];
@@ -97,6 +97,7 @@ export const journey = {
     body: "In the book, one people lives in sunlit gardens while another tends the machines below ground. Software is built the same way: a calm surface with a lot of machinery underneath.",
     note: "Someone has taken the machine. From here we walk.",
   },
+  found: "The machine was inside the Sphinx all along. One last jump.",
 };
 
 export type Figure = { value: string; label: string };
@@ -139,9 +140,9 @@ export const projects: Project[] = [
     ],
     below: [
       "PhonePe UPI Autopay billing, built end to end: mandates, scheduled debits, a 7-step retry ladder, a renewal ledger and a win-back offer.",
-      "I directed Claude Code as a force multiplier. I wrote the specs, reviewed every change and owned the releases, backed by 14 skills, MCP access to PostHog, Crashlytics and Neon, and hooks that block unsafe code and builds.",
+      "I directed Claude Code as a force multiplier: I wrote the specs, reviewed every change and owned the releases, backed by 14 Claude Code skills, MCP access to PostHog, Crashlytics and Neon, and hooks that block unsafe code and builds.",
     ],
-    stack: ["Flutter", "Cloudflare Workers", "Postgres", "PhonePe"],
+    stack: ["Flutter", "Cloudflare Workers", "PostgreSQL", "PhonePe"],
     machine: "Engraving of an underground machine hall: a temple-bell organ, a ladder of seven rungs, a coin press and an open ledger.",
   },
   {
@@ -161,7 +162,7 @@ export const projects: Project[] = [
       { value: "10", label: "spoken languages" },
     ],
     below: [
-      "Messages from 450 sender IDs are parsed on the phone itself. I built an eval loop over thousands of real bank SMS, which took the parser to 99.2%, up from 96% for the studio's previous app.",
+      "Messages from 450 sender IDs are parsed on the phone itself. I built an eval loop over thousands of real bank SMS, which took the parser to 99.2%, up from 96% for HSR Utility's previous app.",
       "The backend runs on Workers and D1, with PhonePe Autopay, OTP sign-in and an admin console. Production deploys back up the database and run only after staging passes.",
     ],
     stack: ["Kotlin", "Room", "Cloudflare D1", "Hono"],
@@ -198,12 +199,12 @@ export const projects: Project[] = [
     ],
     above: [
       "Ask a GitHub repository a question in plain English and get an answer drawn from its code.",
-      "It also transcribes recordings and splits them into chapters.",
+      "It also turns meeting recordings into transcripts with chapters.",
     ],
     figures: [],
     below: [
       "This is RAG over GitHub repos: Cerebras summarizes each file, and Gemini embeddings in pgvector find the right ones.",
-      "Indexing survives failures, with retries that respect rate limits across 2 AI providers. Answers stream from Groq's 70B model through the Vercel AI SDK, and Whisper writes the transcripts.",
+      "Repo indexing is fault-tolerant, with retries that respect rate limits across 2 AI providers. Answers stream from Groq's 70B model through the Vercel AI SDK, and Whisper handles the transcripts.",
     ],
     stack: ["Next.js", "tRPC", "Supabase pgvector", "Gemini", "Groq", "Razorpay"],
     machine: "Engraving of an underground archive: a mechanical arm on rails pulls one glowing drawer from a wall of thousands.",

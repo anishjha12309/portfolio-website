@@ -1,12 +1,15 @@
 import Image from "next/image";
-import { contact, person } from "@/content/site";
+import { contact, journey, person } from "@/content/site";
 import flowers from "../../public/plates/flowers.webp";
 import styles from "./Contact.module.css";
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" data-ground="red" className={styles.contact}>
-      <div data-stop="7" className={styles.shore}>
+    <section aria-labelledby="contact-title" data-ground="red" className={styles.contact}>
+      <p data-stop="6.03" data-quiet="ink" data-bar="red" className={styles.found}>
+        {journey.found}
+      </p>
+      <div id="contact" tabIndex={-1} data-stop="7" className={styles.shore}>
         <div data-quiet="ink" data-bar="red" className={styles.text}>
           <h2 id="contact-title">{contact.title}</h2>
           <p>

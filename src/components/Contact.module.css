@@ -1,6 +1,6 @@
 .contact {
   position: relative;
-  padding: 190vh var(--gutter) 0;
+  padding: 45vh var(--gutter) 0;
   color: #ffd9cc;
   background: var(--red-ink);
 }
@@ -9,7 +9,17 @@
   background: none;
 }
 
+.found {
+  width: clamp(18rem, 26.5vw, 30rem);
+  margin-bottom: 150vh;
+  font-family: var(--display);
+  font-size: var(--title-s);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
 .shore {
+  outline: none;
   min-height: calc(100svh - 5.5rem);
   display: flex;
   align-items: flex-end;
@@ -74,6 +84,8 @@
 
 @media (max-width: 1000px), (max-aspect-ratio: 5/4) {
   .shore {
+    /* Links land with the last beach still in view above the words. */
+    scroll-margin-top: 45svh;
     min-height: 0;
     margin-inline: calc(var(--gutter) * -1);
     padding: 2.5rem max(var(--gutter), calc((100vw - 38rem) / 2));
@@ -86,6 +98,14 @@
   .text,
   .flowers {
     width: auto;
+  }
+
+  .found {
+    width: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2rem max(var(--gutter), calc((100vw - 38rem) / 2)) 2.25rem;
+    background: var(--red-ink);
+    border-block: 6px double var(--red-paper);
   }
 
   .flowers {
@@ -102,8 +122,16 @@
   padding-top: 6rem;
 }
 
+:global(html[data-stage="off"]) .found {
+  margin-bottom: 4rem;
+}
+
 @media (scripting: none) {
   .contact {
     padding-top: 6rem;
+  }
+
+  .found {
+    margin-bottom: 4rem;
   }
 }

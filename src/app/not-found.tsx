@@ -11,7 +11,7 @@ export const viewport: Viewport = { themeColor: eras.red.ink };
 export default function NotFound() {
   return (
     <main className={styles.page}>
-      <h1 className={styles.year}>30,000,000</h1>
+      <h1 className={styles.year}>4,040,404</h1>
       <div className={styles.words}>
         <p>You&rsquo;ve gone too far, and this page doesn&rsquo;t exist.</p>
         <Link href="/">Go back to the start</Link>

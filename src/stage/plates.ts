@@ -16,13 +16,13 @@ uniform vec3 uOwnPaper, uOwnInk;
 
 void main() {
   vec2 uv = vec2(vUv.x * uRepeat, 1.0 - vUv.y);
-  // Below its bottom edge a ground plate repeats itself mirrored, sinking into solid ink.
+  // Below its bottom edge a ground plate repeats itself mirrored, sinking quickly into solid ink.
   float below = max(uv.y - 1.0, 0.0);
   if (uv.y > 1.0) uv.y = max(1.0 - below, 0.0);
   float c = texture2D(uMap, vec2(uv.x, uv.y * uInkV)).r;
   float cover = uSolid > 0.5 ? 1.0 : texture2D(uMap, vec2(uv.x, mix(uCoverV, 1.0, uv.y))).r;
   cover = below > 0.0 ? 1.0 : smoothstep(0.35, 0.65, cover);
-  c = max(c, smoothstep(0.0, 0.2, below));
+  c = max(c, smoothstep(-0.02, 0.06, below) * step(0.0001, below));
 
   vec3 paper, ink;
   era(vP, paper, ink);
@@ -133,6 +133,8 @@ export class Plate {
       this.uniforms.uCoverV.value = size.cover ?? 1;
       this.uniforms.uPrinted.value = 1;
     })();
+    // A failed download may be tried again when the reader comes by next time.
+    this.loading.catch(() => (this.loading = undefined));
     return this.loading;
   }
 

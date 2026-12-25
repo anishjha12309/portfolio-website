@@ -228,10 +228,6 @@
 
 /* Pinned walk. ProjectsWalk.tsx repeats this query. */
 @media (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .section {
-    scroll-margin-top: calc(-1 * var(--bar));
-  }
-
   .walk {
     --hold: 34svh;
     --soil: clamp(4.5rem, 9.5svh, 6.75rem);

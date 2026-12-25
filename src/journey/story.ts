@@ -32,7 +32,7 @@ export function measure(): Story {
 
 export function storyAt({ stops }: Story, y: number) {
   let previous = stops[0];
-  if (!previous) return 0;
+  if (!previous || y <= previous.to) return previous?.t ?? 0;
   for (const stop of stops) {
     if (y < stop.from) return previous.t + ((stop.t - previous.t) * (y - previous.to)) / (stop.from - previous.to);
     if (y <= stop.to) return stop.t;

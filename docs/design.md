@@ -23,7 +23,7 @@ Each era is a pair: `paper` is the light, `ink` is the line. Ink is always the d
 | Golden age | `#eadf8f` | `#23260c` | 802,701 above ground |
 | Underground | `#cfd3ae` | `#0a0b07` | How each project works |
 | Green porcelain | `#a9cfb9` | `#0c2b25` | Skills |
-| Last beach | `#d8402a` | `#170404` | Contact |
+| Last beach | `#d8402a` | `#170404` | Contact, the 404 page |
 
 ## Type
 
@@ -40,16 +40,21 @@ Each era is a pair: `paper` is the light, `ink` is the line. Ink is always the d
 | 0 | today | Smoking room, guests, lamplight | Name, role, lever |
 | 1 | 2022 | A hill outside Delhi | Degree |
 | 2 | 2024 | Same hill, first buildings | TBP Labs |
-| 3 | 2026 | Same hill, metro and towers | WiredLeap |
+| 3 | 2026 | Same hill, metro and towers | Wiredleap |
 | 4 | 2026 | Same hill, the full city | HSR Utility |
 | 4 to 5 | 2026 to 802,701 | Sun becomes an arch, cities rise and pass | One line from the book |
 | 5 | 802,701 | Garden, the White Sphinx; the machine is stolen | Arrival |
 | none | 802,701 | Cross-section of the ground, on foot | Projects |
 | none | 802,701 | Palace of Green Porcelain | Skills |
-| 6 to 7 | 802,701 to 30,000,000 | The sun grows red and stops | none |
-| 7 | 30,000,000 | The last beach | Contact |
+| 6 | 802,701 | The machine, found inside the Sphinx | One line |
+| 6 to 7 | 802,701 to 30,000,000 | The sun grows red and stops, snow falls | none |
+| 7 | 30,000,000 | The last beach, lifeless. In the book the crabs are gone by now | Contact |
 
 Acts with a `T` are drawn by the WebGL stage behind the page. Projects and Skills are ordinary HTML sections that cover it, and the stage stops rendering while they do.
+
+Text blocks carry `data-stop` with their T. `story.ts` measures them, so moving or resizing a block moves its scene with it.
+
+Details taken from the book: the housekeeper shoots across the room as the journey starts, a snail dashes past at full speed, the machine disappears near the White Sphinx, and two white flowers close the page.
 
 ## Motion and safety
 

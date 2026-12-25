@@ -1,23 +1,29 @@
-# Personal Portfolio
+# Portfolio of Anish Kumar Jha
 
-My portfolio site — a dark, editorial one-pager covering my work, projects, and how to reach me.
+A portfolio told through H. G. Wells's *The Time Machine*. Scrolling is the lever: the machine stays where it is and the world around it changes, from a lamplit dinner party to Delhi, the year 802,701 and the last beach. Recruiters in a hurry can read everything on one page at `/facts`.
 
-**Live:** [anishjha-dev.vercel.app](https://anishjha-dev.vercel.app/)
+Live at https://anishjha-dev.vercel.app
 
-## Stack
-
-Next.js 15, TypeScript, Tailwind CSS, GSAP (ScrollTrigger), Framer Motion, and Lenis for smooth scrolling. Type is set in Playfair Display and Inter.
-
-## Running locally
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+`npm run build` makes the production build. Pushing to `main` deploys it.
 
-## Notes
+## Change it
 
-- The painterly artwork is used with permission from the original artist.
-- Nyght Serif files in `src/fonts` are SIL OFL licensed (currently unused, kept around).
+- **Text, jobs, projects, skills, links:** `src/content/site.ts`. Both pages read from it.
+- **Résumé:** replace `public/AnishResume.pdf`.
+- **App screenshots:** `public/products/`. Keep the file names.
+- **Design rules, colors and the story map:** `docs/design.md`.
+- **Engravings:** `tools/plates.py` turns black-on-white artwork into web plates.
+- **After changing the hero:** `python tools/posters.py http://localhost:3000` renders the still images shown while the scene loads.
+
+## How it is built
+
+Next.js, TypeScript and CSS Modules, with three.js for the scene and Lenis for smooth scrolling. `src/journey` maps scroll position to a moment in the story, and `src/stage` draws that moment. The engraved sky, the numerals and the time machine are drawn by shaders, and the machine's crystal cage is a real four-dimensional cube turning as you travel.
+
+Fonts are Imbue and Archivo, under the SIL Open Font License in `src/fonts/OFL.txt`.

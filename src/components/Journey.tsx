@@ -11,27 +11,41 @@ const [first, ...rest] = person.name.toUpperCase().split(" ");
 const NAME = [[first, ...rest].join(" ")];
 const NAME_TALL = [first, rest.join(" ")];
 
-/** Pages ask for a ride with `<a data-ride="seconds" href="#id">`; it still works as a plain link. */
+/** Links within the page glide to their target, or take `data-ride` seconds. Without scripts they jump. */
 function rides(lenis: Lenis) {
+  let pulled: HTMLElement | undefined;
+  const release = () => {
+    delete pulled?.dataset.pulled;
+    pulled = undefined;
+  };
   const onClick = (event: MouseEvent) => {
-    const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-ride]");
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    const target = link.hash === "#top" ? 0 : document.querySelector<HTMLElement>(link.hash);
-    if (target === null) return;
+    const target = document.querySelector<HTMLElement>(link.hash);
+    if (!target) return;
     event.preventDefault();
+    release();
+    pulled = link;
     link.dataset.pulled = "";
     lenis.scrollTo(target, {
-      duration: Number(link.dataset.ride),
+      duration: Number(link.dataset.ride ?? 1.6),
       easing: (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2),
-      offset: target === 0 ? 0 : -window.innerHeight * 0.3,
       onComplete: () => {
-        delete link.dataset.pulled;
-        if (target) target.focus({ preventScroll: true });
+        release();
+        history.pushState(null, "", link.hash);
+        target.focus({ preventScroll: true });
       },
     });
   };
   document.addEventListener("click", onClick);
-  return () => document.removeEventListener("click", onClick);
+  // Taking over the scroll ends the ride without a completion call.
+  window.addEventListener("wheel", release, { passive: true });
+  window.addEventListener("touchstart", release, { passive: true });
+  return () => {
+    document.removeEventListener("click", onClick);
+    window.removeEventListener("wheel", release);
+    window.removeEventListener("touchstart", release);
+  };
 }
 
 /** The scene behind the page, driven by scrolling. The page reads fine without it. */
@@ -57,6 +71,10 @@ export default function Journey() {
     let wave = -1;
     let drawn = "";
     let settled = Infinity;
+    /** The canvas is taller than the visible page while a phone shows its toolbar. */
+    let view = { width: window.innerWidth, height: window.innerHeight };
+    /** How far the opening reaches below the first screen, on short windows. */
+    let overflow = 0;
 
     const on = <K extends keyof WindowEventMap>(type: K, run: (event: WindowEventMap[K]) => void) => {
       window.addEventListener(type, run, { passive: true });
@@ -70,12 +88,12 @@ export default function Journey() {
     const grounds = [...document.querySelectorAll<HTMLElement>("[data-ground]")];
     const underBar = (el: HTMLElement) => {
       const r = el.getBoundingClientRect();
-      return r.top <= 32 && r.bottom > 32;
+      return r.top <= 84 && r.bottom > 24;
     };
 
     /** The two texts nearest the middle of the screen, as boxes in the scene's units. */
     const quiet = (): Box[] => {
-      const { innerWidth: w, innerHeight: h } = window;
+      const { width: w, height: h } = view;
       return texts
         .map((el) => ({ r: el.getBoundingClientRect(), ink: el.dataset.quiet === "ink", strength: opening.contains(el) ? leaving : 1 }))
         .filter(({ r }) => r.width && r.bottom > -80 && r.top < h + 80)
@@ -94,7 +112,9 @@ export default function Journey() {
     const size = () => {
       story = measure();
       const box = canvas.current;
-      if (stage && box) stage.resize(box.clientWidth, box.clientHeight, density);
+      if (box) view = { width: box.clientWidth, height: box.clientHeight };
+      overflow = Math.max(0, opening.offsetHeight - window.innerHeight);
+      stage?.resize(view.width, view.height, density);
       drawn = "";
     };
 
@@ -103,12 +123,13 @@ export default function Journey() {
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       lenis?.raf(now);
-      const y = window.scrollY;
+      // Safari reports negative positions while the page bounces at the top.
+      const y = Math.max(0, window.scrollY);
       const t = still ? nearestStop(story, y) : storyAt(story, y);
       const covered = y >= story.cover.from && y <= story.cover.to;
 
       // The opening words fade before they would cross the machine.
-      const fade = still ? 1 : 1 - Math.min(1, Math.max(0, (y / window.innerHeight - 0.06) / 0.22));
+      const fade = still ? 1 : 1 - Math.min(1, Math.max(0, ((y - overflow) / window.innerHeight - 0.06) / 0.22));
       if (fade !== leaving) {
         leaving = fade;
         opening.style.opacity = String(fade);
@@ -123,7 +144,7 @@ export default function Journey() {
       const next = Math.floor(t * 4);
       if (next !== wave && (t > 0 || now > settled + 2500)) {
         wave = next;
-        void stage.prepare(t + 0.6);
+        void stage.prepare(t + 0.6).then(() => (drawn = ""));
       }
       if (still) {
         const key = `${t.toFixed(2)}|${y.toFixed(0)}`;
@@ -133,7 +154,8 @@ export default function Journey() {
       stage.render({ t, pointer, quiet: quiet(), today }, dt);
 
       // A struggling device gets fewer pixels rather than fewer frames.
-      slow = dt > 0.03 ? slow + 1 : Math.max(0, slow - 0.5);
+      // Steady 30 frames per second is a power saver at work, not a struggle.
+      slow = dt > 0.04 ? slow + 1 : Math.max(0, slow - 0.5);
       if (slow > 40 && density > 1) {
         density = Math.max(1, density * 0.8);
         slow = 0;
@@ -145,7 +167,7 @@ export default function Journey() {
       if (!still) {
         const { default: Scroll } = await import("lenis");
         if (ended) return;
-        lenis = new Scroll({ lerp: 0.1, anchors: { offset: 0 } });
+        lenis = new Scroll({ lerp: 0.1 });
         cleanups.push(rides(lenis), () => lenis?.destroy());
       }
       const box = canvas.current;
@@ -170,18 +192,30 @@ export default function Journey() {
 
     on("resize", size);
     on("pointermove", (e) => {
-      if (e.pointerType === "mouse") pointer = { x: (e.clientX - innerWidth / 2) / innerHeight, y: 0.5 - e.clientY / innerHeight };
+      if (e.pointerType === "mouse") pointer = { x: (e.clientX - view.width / 2) / view.height, y: 0.5 - e.clientY / view.height };
     });
     const watcher = new ResizeObserver(() => (story = measure()));
     watcher.observe(document.body);
     cleanups.push(() => watcher.disconnect());
+    // While the graphics context is lost the page looks as it did before the scene started.
     const lost = () => {
+      if (!ready) return;
       ready = false;
-      root.dataset.stage = "off";
+      delete root.dataset.stage;
+    };
+    const restored = () => {
+      if (!stage) return;
+      size();
+      ready = true;
+      root.dataset.stage = "on";
     };
     const box = canvas.current;
     box?.addEventListener("webglcontextlost", lost);
-    cleanups.push(() => box?.removeEventListener("webglcontextlost", lost));
+    box?.addEventListener("webglcontextrestored", restored);
+    cleanups.push(() => {
+      box?.removeEventListener("webglcontextlost", lost);
+      box?.removeEventListener("webglcontextrestored", restored);
+    });
 
     frame = requestAnimationFrame(tick);
     const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 200));

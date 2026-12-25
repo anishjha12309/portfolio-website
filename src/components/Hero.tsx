@@ -18,7 +18,7 @@ function Lever() {
 
 export default function Hero() {
   return (
-    <section id="top" data-stop="0" className={styles.hero}>
+    <section id="top" tabIndex={-1} data-stop="0" className={styles.hero}>
       <h1 className="visually-hidden">{person.name}</h1>
       <div className={styles.about} data-quiet="ink">
         <p className={styles.role}>{person.role}</p>

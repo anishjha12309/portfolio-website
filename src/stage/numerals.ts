@@ -1,9 +1,9 @@
 import * as THREE from "three";
 import { flatMaterial } from "./common";
 
-const ROW = 320;
-const EM = 300;
-const COLUMN = 256;
+const ROW = 680;
+const EM = 640;
+const COLUMN = 512;
 const DIGIT_WIDTH = 0.5;
 const COMMA_WIDTH = 0.24;
 const MAX_CELLS = 10;
@@ -26,21 +26,22 @@ function sheet(width: number, height: number) {
 
 function asMask(canvas: HTMLCanvasElement) {
   const texture = new THREE.CanvasTexture(canvas);
+  texture.format = THREE.RedFormat;
   texture.colorSpace = THREE.NoColorSpace;
   texture.anisotropy = 4;
   return texture;
 }
 
-/** One strip: digits 0 to 9, 0 again so 9 can roll over, then the comma. */
-function digitStrip() {
-  const { canvas, context } = sheet(COLUMN, ROW * 12);
+/** The wheel's faces on a 4 by 3 sheet: 0 to 9, 0 again so 9 can roll over, then the comma. */
+function digitSheet() {
+  const { canvas, context } = sheet(COLUMN * 4, ROW * 3);
   context.font = `700 ${EM}px "Imbue Caps"`;
-  [..."01234567890,"].forEach((glyph, row) => context.fillText(glyph, COLUMN / 2, row * ROW + 262));
-  const strip = asMask(canvas);
+  [..."01234567890,"].forEach((glyph, i) => context.fillText(glyph, ((i % 4) + 0.5) * COLUMN, Math.floor(i / 4) * ROW + ROW * 0.82));
+  const faces = asMask(canvas);
   // Lookups jump from cell to cell, which would pick blurred mipmaps along every edge.
-  strip.generateMipmaps = false;
-  strip.minFilter = THREE.LinearFilter;
-  return strip;
+  faces.generateMipmaps = false;
+  faces.minFilter = THREE.LinearFilter;
+  return faces;
 }
 
 /** An odometer: a wheel turns only while the wheel to its right passes from 9 to 0. */
@@ -84,7 +85,7 @@ export class Numerals {
       new THREE.PlaneGeometry(1, 1),
       new THREE.ShaderMaterial({
         uniforms: {
-          uStrip: { value: digitStrip() },
+          uFaces: { value: digitSheet() },
           uName: { value: null },
           uSpell: { value: 1 },
           uCount: { value: 0 },
@@ -94,7 +95,7 @@ export class Numerals {
         vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy * 2.0, 0.0, 1.0); }`,
         fragmentShader: /* glsl */ `
 varying vec2 vUv;
-uniform sampler2D uStrip, uName;
+uniform sampler2D uFaces, uName;
 uniform float uSpell, uCount;
 uniform vec2 uSize; // the band in ems
 uniform vec4 uCell[${MAX_CELLS}]; // left edge, width, value, blur
@@ -102,8 +103,11 @@ uniform vec4 uCell[${MAX_CELLS}]; // left edge, width, value, blur
 float row(vec2 em, float centre, float value) {
   float x = 0.5 + (em.x - centre) * ${(EM / COLUMN).toFixed(4)};
   float y = 0.5 - em.y * ${(EM / ROW).toFixed(4)};
-  if (x < 0.0 || x > 1.0 || y < 0.0 || y > 1.0) return 0.0;
-  return texture2D(uStrip, vec2(x, 1.0 - (value + y) / 12.0)).r;
+  if (x < 0.0 || x > 1.0 || y < 0.0 || y >= 1.0) return 0.0;
+  float at = value + y;
+  float face = floor(at);
+  vec2 uv = (vec2(mod(face, 4.0), floor(face / 4.0)) + vec2(x, at - face)) / vec2(4.0, 3.0);
+  return texture2D(uFaces, vec2(uv.x, 1.0 - uv.y)).r;
 }
 void main() {
   float c = 0.0;
@@ -119,8 +123,8 @@ void main() {
       else if (cell.w < 0.05) c = max(c, row(em, centre, cell.z));
       else {
         float sum = 0.0;
-        for (int j = 0; j < 7; j++) sum += row(em, centre, mod(cell.z + (float(j) / 6.0 - 0.5) * cell.w, 10.0));
-        c = max(c, smoothstep(0.1, 0.62, sum / 7.0) * 0.9);
+        for (int j = 0; j < 18; j++) sum += row(em, centre, mod(cell.z + (float(j) / 17.0 - 0.5) * cell.w, 10.0));
+        c = max(c, smoothstep(0.06, 0.66, sum / 18.0) * 0.92);
       }
     }
   }
@@ -269,7 +273,7 @@ void main() {
 
   dispose() {
     this.name?.dispose();
-    (this.composer.material.uniforms.uStrip.value as THREE.Texture).dispose();
+    (this.composer.material.uniforms.uFaces.value as THREE.Texture).dispose();
     this.composer.material.dispose();
     this.composer.geometry.dispose();
     this.mesh.material.dispose();

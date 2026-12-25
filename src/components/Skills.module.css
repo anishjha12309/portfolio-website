@@ -33,7 +33,8 @@
 .intro {
   position: absolute;
   z-index: 1;
-  top: calc(var(--arch) * 0.34);
+  /* Below the navigation when a link lands on the section. */
+  top: max(var(--arch) * 0.34, var(--bar) - 0.25rem);
   left: 50%;
   translate: -50% 0;
   width: min(46rem, 100%);
@@ -210,7 +211,7 @@
     left: 0;
     translate: none;
     align-self: center;
-    padding: calc(var(--arch) * 0.55) var(--gutter) 0;
+    padding: calc(var(--bar) + 0.75rem) var(--gutter) 0;
   }
 
   .intro::before {

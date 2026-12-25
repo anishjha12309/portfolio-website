@@ -76,13 +76,14 @@ void main() {
   vec2 fall = p * 24.0 + vec2(sin(uTime * 0.2 + p.y * 5.0) * 0.4, uTime * 0.5);
   vec2 fc = floor(fall);
   float flake = step(0.9, hash(fc)) * smoothstep(0.11, 0.03, length(fract(fall) - 0.5 - (vec2(hash(fc + 5.0), hash(fc + 9.0)) - 0.5) * 0.6));
-  c *= 1.0 - flake * uSnow;
 
   // A clear strip along the top, where the page's navigation sits.
   float strip = smoothstep(0.5 - 96.0 * px, 0.5 - 40.0 * px, p.y) * 0.9;
   c = mix(c, step(day * (1.0 - uMerge) * (1.0 - uEnd), 0.5), strip);
   c = hush(c, p);
-  gl_FragColor = vec4(mix(mix(paper, ink, c), mix(paper, vec3(1.0), 0.65), star * (1.0 - quiet(p))), 1.0);
+  vec3 spark = mix(paper, vec3(1.0), 0.65);
+  float white = max(star, flake * uSnow) * (1.0 - quiet(p)) * (1.0 - strip);
+  gl_FragColor = vec4(mix(mix(paper, ink, c), spark, white), 1.0);
 }`,
     skyUniforms,
   );

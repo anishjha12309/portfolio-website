@@ -25,7 +25,7 @@ const SHADE = [-3, -2, -1, 0, 1, 2, 3].map((row) => ({
 
 export default function Skills() {
   return (
-    <section id="skills" data-cover data-bar="celadon" className={styles.section} aria-labelledby="skills-title">
+    <section id="skills" tabIndex={-1} data-cover data-bar="celadon" className={styles.section} aria-labelledby="skills-title">
       <div className={styles.hall}>
         <div className={styles.intro}>
           <h2 id="skills-title">{skillsIntro.title}</h2>
