@@ -19,7 +19,7 @@ npm run dev
 - **Résumé:** replace `public/AnishResume.pdf`.
 - **App screenshots:** `public/products/`. Keep the file names.
 - **Design rules, colors and the story map:** `docs/design.md`.
-- **Engravings:** `tools/plates.py` turns black-on-white artwork into web plates.
+- **Engravings:** `python tools/plates.py art [name]` turns the black-on-white originals in `art/` (kept out of git) into web plates.
 - **After changing the hero:** `python tools/posters.py http://localhost:3000` renders the still images shown while the scene loads.
 
 ## How it is built

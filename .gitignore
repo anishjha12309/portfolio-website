@@ -12,3 +12,6 @@ next-env.d.ts
 
 # Playwright MCP artifacts
 .playwright-mcp/
+
+# Original engravings for tools/plates.py, too large for git
+/art/
