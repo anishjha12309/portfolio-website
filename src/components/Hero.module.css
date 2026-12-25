@@ -123,6 +123,41 @@
   }
 }
 
+/* Upright phones too short for the scene and all the words: let the words run a little past the fold. */
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    min-height: 43rem;
+  }
+}
+
+/* Short windows: the scene fills the first screen and the words follow on a sheet of their own. */
+@media (max-height: 30rem) {
+  .hero {
+    height: auto;
+    min-height: 0;
+    padding: 86svh 0 0;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .about,
+  .start {
+    flex: 1;
+    max-width: none;
+    padding: 1.5rem var(--gutter);
+    background: var(--gaslight-ink);
+    text-align: left;
+    justify-items: start;
+    align-content: center;
+  }
+
+  .start {
+    justify-items: end;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .arm {
     transition: none;

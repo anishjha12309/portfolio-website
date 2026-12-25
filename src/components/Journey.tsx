@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type Lenis from "lenis";
 import { person } from "@/content/site";
-import { measure, nearestStop, storyAt, type Story } from "@/journey/story";
+import { measure, nearestStop, placeAt, scrollTo, storyAt, type Place, type Story } from "@/journey/story";
 import type { Box, Stage } from "@/stage";
 import styles from "./Journey.module.css";
 
@@ -82,6 +82,8 @@ export default function Journey() {
     let view = { width: window.innerWidth, height: window.innerHeight };
     /** How far the opening reaches below the first screen, on short windows. */
     let overflow = 0;
+    let place: Place = { t: 0, within: 0 };
+    let breadth = window.innerWidth;
 
     const on = <K extends keyof WindowEventMap>(type: K, run: (event: WindowEventMap[K]) => void) => {
       window.addEventListener(type, run, { passive: true });
@@ -118,12 +120,24 @@ export default function Journey() {
 
     const size = () => {
       story = measure();
+      // A new width reflows the page. Take the reader back to the same words.
+      if (window.innerWidth !== breadth) {
+        breadth = window.innerWidth;
+        const top = scrollTo(story, place);
+        if (lenis) {
+          // Lenis measures the page a moment later and would stop at its old height.
+          lenis.resize();
+          lenis.scrollTo(top, { immediate: true, force: true });
+        } else window.scrollTo({ top, behavior: "instant" });
+      }
       const box = canvas.current;
       if (box) view = { width: box.clientWidth, height: box.clientHeight };
       overflow = Math.max(0, opening.offsetHeight - window.innerHeight);
       const { width, height } = view;
       const density = Math.min(window.devicePixelRatio, 2, Math.sqrt(4.4e6 / (width * height)));
-      stage?.resize(width, height, density * quality);
+      const bar = document.querySelector("header")?.offsetHeight ?? 64;
+      const words = opening.querySelector<HTMLElement>("[data-quiet]");
+      stage?.resize(width, height, density * quality, { bar, words: words ? words.offsetTop : Infinity });
       drawn = "";
     };
 
@@ -136,6 +150,8 @@ export default function Journey() {
       const y = Math.max(0, window.scrollY);
       const t = still ? nearestStop(story, y) : storyAt(story, y);
       const covered = y >= story.cover.from && y <= story.cover.to;
+      if (y !== position) stirred = now;
+      if (window.innerWidth === breadth) place = placeAt(story, y);
 
       // The opening words fade before they would cross the machine.
       const fade = still ? 1 : 1 - Math.min(1, Math.max(0, ((y - overflow) / window.innerHeight - 0.06) / 0.22));
@@ -156,7 +172,6 @@ export default function Journey() {
         wave = next;
         void stage.prepare(t + 0.6).then(() => (drawn = ""));
       }
-      if (y !== position) stirred = now;
       position = y;
       // Left alone, the scene only drifts, and half the frames are enough.
       if (now - stirred > 1500 && now - drawnAt < 30) return;

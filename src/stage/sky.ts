@@ -84,7 +84,7 @@ void main() {
   }
 
   // A clear strip along the top, where the page's navigation sits.
-  float strip = smoothstep(0.5 - 96.0 * px, 0.5 - 40.0 * px, p.y);
+  float strip = smoothstep(0.5 - uBar * 1.5 * px, 0.5 - uBar * 0.62 * px, p.y);
   c = mix(c, step(day * (1.0 - uMerge) * (1.0 - uEnd), 0.5), strip * 0.9);
   c = hush(c, p);
   if (white > 0.0) white *= (1.0 - quiet(p)) * (1.0 - strip);

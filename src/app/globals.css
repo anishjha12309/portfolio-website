@@ -34,6 +34,13 @@
   --bar: 4rem;
 }
 
+/* Short windows: phones on their side, or a page zoomed far in. */
+@media (max-height: 30rem) {
+  :root {
+    --bar: 3rem;
+  }
+}
+
 @layer reset {
   *,
   *::before,

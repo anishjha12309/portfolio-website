@@ -35,7 +35,8 @@
 }
 
 .text h2 {
-  font-size: var(--title-m);
+  /* Short windows get a smaller title, so the words stay below the year. */
+  font-size: min(var(--title-m), 6.4svh);
 }
 
 .email {
@@ -93,6 +94,10 @@
     align-items: stretch;
     background: var(--red-ink);
     border-top: 6px double var(--red-paper);
+  }
+
+  .text h2 {
+    font-size: var(--title-m);
   }
 
   .text,

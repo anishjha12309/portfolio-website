@@ -41,6 +41,25 @@ export function storyAt({ stops }: Story, y: number) {
   return previous.t;
 }
 
+export type Place = { t: number; within: number };
+
+/** Where the reader is, in a form that survives a change of layout. */
+export function placeAt(story: Story, y: number): Place {
+  const t = storyAt(story, y);
+  const stop = story.stops.find((s) => s.t === t);
+  return { t, within: stop && stop.to > stop.from ? Math.min(1, Math.max(0, (y - stop.from) / (stop.to - stop.from))) : 0 };
+}
+
+/** The scroll position of a place, the inverse of placeAt. */
+export function scrollTo({ stops }: Story, { t, within }: Place) {
+  const i = stops.findIndex((s) => s.t >= t);
+  if (i < 0) return 0;
+  const next = stops[i];
+  if (next.t === t || i === 0) return next.from + within * (next.to - next.from);
+  const previous = stops[i - 1];
+  return previous.to + ((next.from - previous.to) * (t - previous.t)) / (next.t - previous.t);
+}
+
 /** The stop nearest to the reader, for scenes that cut from one to the next instead of moving. */
 export function nearestStop({ stops }: Story, y: number) {
   const distance = (s: Stop) => Math.max(s.from - y, y - s.to, 0);

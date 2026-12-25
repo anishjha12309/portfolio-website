@@ -21,17 +21,27 @@ export type Input = {
 const mix = THREE.MathUtils.lerp;
 const damp = THREE.MathUtils.damp;
 
+/** What the page asks of the scene, in CSS px: the bar at the top and where the opening words begin. */
+export type Frame = { bar: number; words: number };
+
 /** Where things stand. Portrait and landscape differ, and shapes in between blend. */
-function arrange(aspect: number) {
+function arrange(aspect: number, height = 900, frame: Frame = { bar: 64, words: Infinity }) {
   const wide = THREE.MathUtils.smoothstep(aspect, 0.62, 1.35);
   const p = (portrait: number, landscape: number) => mix(portrait, landscape, wide);
   return {
     wide,
-    ground: p(-0.1, -0.34),
+    /** On small upright screens the machine moves up until it stands clear of the opening words. */
+    ground: p(THREE.MathUtils.clamp(0.5 - (frame.words - 14) / height, -0.1, 0.03), -0.34),
     /** Kept narrow enough to leave a column of text beside it. */
-    machine: p(Math.min(0.3, aspect * 0.587), Math.min(0.44, aspect * 0.275)),
+    machine: p(Math.min(0.3, aspect * 0.587), Math.min(0.44, aspect * 0.268)),
     shift: p(0, 0.035),
-    letters: { y: p(0.3, 0.262), height: p(0.32, 0.46), em: p(0.27, 0.44), max: aspect * p(0.92, 0.9) },
+    letters: {
+      y: Math.min(p(0.3, 0.262), 0.5 - (frame.bar + 8) / height - p(0.13, 0.105)),
+      height: p(0.32, 0.46),
+      em: p(0.27, Math.min(0.44, aspect * 0.275)),
+      max: aspect * p(0.92, 0.9),
+      aside: p(0, 0.2),
+    },
     p,
   };
 }
@@ -173,14 +183,15 @@ void main() {
     this.middle.add(this.shadow);
   }
 
-  resize(width: number, height: number, dpr: number) {
+  resize(width: number, height: number, dpr: number, frame: Frame) {
     this.width = width;
     this.height = height;
     this.dpr = dpr;
     const aspect = width / height;
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(width, height, false);
-    this.place = arrange(aspect);
+    this.place = arrange(aspect, height, frame);
+    shared.uBar.value = frame.bar;
     this.flat.left = -aspect / 2;
     this.flat.right = aspect / 2;
     this.flat.updateProjectionMatrix();
@@ -198,7 +209,7 @@ void main() {
     this.lens.setViewOffset(width, height, -shift * height, (ground + machine / 2) * height, width, height);
 
     this.numerals.layout(
-      { y: letters.y, width: aspect, height: letters.height, em: letters.em, max: letters.max },
+      { ...letters, width: aspect },
       height * dpr,
       wide > 0.35 ? this.options.name : this.options.nameTall,
     );

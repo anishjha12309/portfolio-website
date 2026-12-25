@@ -77,7 +77,7 @@ export class Numerals {
   private readonly camera = new THREE.OrthographicCamera(-0.5, 0.5, 0.5, -0.5, -1, 1);
   private name?: THREE.CanvasTexture;
   private key = "";
-  private band = { y: 0.25, width: 1.6, height: 0.5, em: 0.4, max: 1.5 };
+  private band = { y: 0.25, width: 1.6, height: 0.5, em: 0.4, max: 1.5, aside: 0 };
 
   constructor(order: number) {
     // The small mipmaps tell the shader where no letter is near.
@@ -192,7 +192,7 @@ void main() {
   // Clear a little wider than the text, so no loose serif is left standing beside it.
   vec4 wider = vec4(0.0, 0.0, 0.035, 0.0);
   float margin = max(cleared(p, uQuiet[0] + wider, uQuietTone[0].y), cleared(p, uQuiet[1] + wider, uQuietTone[1].y));
-  alpha *= 1.0 - smoothstep(0.5 - 72.0 * px, 0.5 - 46.0 * px, p.y);
+  alpha *= 1.0 - smoothstep(0.5 - uBar * 1.12 * px, 0.5 - uBar * 0.72 * px, p.y);
   gl_FragColor = vec4(rgb, alpha * reveal(p, uShow) * (1.0 - margin));
 }`,
       {
@@ -215,8 +215,11 @@ void main() {
     this.mesh.frustumCulled = false;
   }
 
-  /** `em` is the largest letter size and `max` the widest line, in screen units. */
-  layout(band: { y: number; width: number; height: number; em: number; max: number }, pixels: number, lines: string[]) {
+  /**
+   * `em` is the largest letter size and `max` the widest line, in screen units.
+   * `aside` moves short years to the right, clear of the text column.
+   */
+  layout(band: { y: number; width: number; height: number; em: number; max: number; aside: number }, pixels: number, lines: string[]) {
     this.band = band;
     this.key = "";
     const width = Math.min(3072, Math.round(band.width * pixels * (pixels < 1400 ? 1.6 : 1)));
@@ -261,7 +264,8 @@ void main() {
     const cells = wheels(year, speed);
     const total = cells.reduce((sum, c) => sum + c.width, 0);
     const em = Math.min(this.band.em, this.band.max / total);
-    let x = -total / 2;
+    const spare = (this.band.width - total * em) / 2 - 0.04;
+    let x = -total / 2 + Math.max(0, Math.min(this.band.aside, spare)) / em;
     cells.forEach((c, i) => {
       uniforms.uCell.value[i].set(x, c.width, c.value, c.blur);
       x += c.width;

@@ -11,6 +11,8 @@ export const shared = {
   uHeight: { value: 900 },
   uDpr: { value: 1 },
   uTime: { value: 0 },
+  /** Height of the navigation bar in CSS px. */
+  uBar: { value: 64 },
   /** Day count. The fraction is the time of day: 0 sunrise, 0.25 noon, 0.5 sunset. */
   uPhase: { value: 0.25 },
   /** 0 separate days and nights, 1 days so fast they merge into twilight. */
@@ -38,7 +40,7 @@ export function color(era: Era, part: "paper" | "ink") {
 
 /** GLSL shared by the flat layers. Expects `varying vec2 vP`, the screen position. */
 export const glsl = /* glsl */ `
-uniform float uAspect, uHeight, uDpr, uTime, uPhase, uMerge, uLampOn;
+uniform float uAspect, uHeight, uDpr, uTime, uBar, uPhase, uMerge, uLampOn;
 uniform vec3 uDayPaper, uDayInk, uNightPaper, uNightInk, uTwiPaper, uTwiInk;
 uniform vec4 uQuiet[2];
 uniform vec2 uLamp, uQuietTone[2];
