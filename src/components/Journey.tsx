@@ -66,10 +66,17 @@ export default function Journey() {
     let ended = false;
     let ready = false;
     let pointer: { x: number; y: number } | null = null;
-    let density = Math.min(window.devicePixelRatio, 2);
+    /** Lowered when the device can't keep up. */
+    let quality = 1;
     let slow = 0;
+    /** Seconds between frames when nothing is drawn: the pace the screen allows. */
+    let pace = 1 / 30;
     let wave = -1;
     let drawn = "";
+    let drawnAt = 0;
+    /** When the reader last scrolled or moved the pointer. */
+    let stirred = 0;
+    let position = 0;
     let settled = Infinity;
     /** The canvas is taller than the visible page while a phone shows its toolbar. */
     let view = { width: window.innerWidth, height: window.innerHeight };
@@ -114,7 +121,9 @@ export default function Journey() {
       const box = canvas.current;
       if (box) view = { width: box.clientWidth, height: box.clientHeight };
       overflow = Math.max(0, opening.offsetHeight - window.innerHeight);
-      stage?.resize(view.width, view.height, density);
+      const { width, height } = view;
+      const density = Math.min(window.devicePixelRatio, 2, Math.sqrt(4.4e6 / (width * height)));
+      stage?.resize(width, height, density * quality);
       drawn = "";
     };
 
@@ -139,6 +148,7 @@ export default function Journey() {
       const tone = bars.find(underBar)?.dataset.bar ?? (stage && ready ? stage.tone(t) : (grounds.find(underBar)?.dataset.ground ?? "dark"));
       if (root.dataset.bar !== tone) root.dataset.bar = tone;
 
+      if (!ready && dt > 0.004) pace = Math.min(pace, dt);
       if (!stage || !ready || covered) return;
       // The next scenes load once the reader sets off, or after a quiet moment.
       const next = Math.floor(t * 4);
@@ -146,18 +156,22 @@ export default function Journey() {
         wave = next;
         void stage.prepare(t + 0.6).then(() => (drawn = ""));
       }
+      if (y !== position) stirred = now;
+      position = y;
+      // Left alone, the scene only drifts, and half the frames are enough.
+      if (now - stirred > 1500 && now - drawnAt < 30) return;
       if (still) {
         const key = `${t.toFixed(2)}|${y.toFixed(0)}`;
         if (key === drawn) return;
         drawn = key;
       }
-      stage.render({ t, pointer, quiet: quiet(), today }, dt);
+      stage.render({ t, pointer, quiet: quiet(), today }, (now - drawnAt) / 1000);
+      drawnAt = now;
 
       // A struggling device gets fewer pixels rather than fewer frames.
-      // Steady 30 frames per second is a power saver at work, not a struggle.
-      slow = dt > 0.04 ? slow + 1 : Math.max(0, slow - 0.5);
-      if (slow > 40 && density > 1) {
-        density = Math.max(1, density * 0.8);
+      slow = dt > Math.max(pace * 1.6, 0.024) ? slow + 1 : Math.max(0, slow - 0.5);
+      if (slow > 40 && quality > 0.5) {
+        quality *= 0.8;
         slow = 0;
         size();
       }
@@ -192,6 +206,7 @@ export default function Journey() {
 
     on("resize", size);
     on("pointermove", (e) => {
+      stirred = performance.now();
       if (e.pointerType === "mouse") pointer = { x: (e.clientX - view.width / 2) / view.height, y: 0.5 - e.clientY / view.height };
     });
     const watcher = new ResizeObserver(() => (story = measure()));

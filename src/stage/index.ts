@@ -187,7 +187,6 @@ void main() {
     shared.uAspect.value = aspect;
     shared.uHeight.value = height;
     shared.uDpr.value = dpr;
-    this.sky.scale.set(aspect, 1, 1);
 
     const { machine, shift, ground, letters, wide } = this.place;
     const tall = 1.95 / machine;
@@ -279,6 +278,11 @@ void main() {
       shared.uQuietTone.value[i].set(box?.ink ? 1 : 0, box?.strength ?? 0);
     }
 
+    // Draw the sky only where it shows: not behind the closed room, nor under solid ground.
+    this.sky.visible = now.room < 1;
+    const floor = Math.max(now.mound, now.garden, now.beach) >= 1 ? ground - 0.03 : -0.5;
+    this.sky.scale.set(aspect, 0.5 - floor, 1);
+    this.sky.position.y = (0.5 + floor) / 2;
     this.layers(now, aspect, still ? 0 : this.lamp.x * 0.02);
     if (!still && now.room < 0.5 && moonAt.y > horizon - 0.1 && now.end < 0.5) plates.moon.set(moonAt.x, moonAt.y - 0.06, 0.12, 1 - merge);
     else plates.moon.hide();

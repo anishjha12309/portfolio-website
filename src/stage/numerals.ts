@@ -80,7 +80,9 @@ export class Numerals {
   private band = { y: 0.25, width: 1.6, height: 0.5, em: 0.4, max: 1.5 };
 
   constructor(order: number) {
-    this.target.texture.minFilter = THREE.LinearFilter;
+    // The small mipmaps tell the shader where no letter is near.
+    this.target.texture.generateMipmaps = true;
+    this.target.texture.minFilter = THREE.LinearMipmapLinearFilter;
     this.composer = new THREE.Mesh(
       new THREE.PlaneGeometry(1, 1),
       new THREE.ShaderMaterial({
@@ -141,16 +143,18 @@ void main() {
 uniform sampler2D uText;
 uniform vec4 uBand;
 uniform vec2 uLight;
-uniform float uDepth, uShow, uOwn, uHaze;
+uniform float uDepth, uShow, uOwn, uHaze, uFar;
 uniform vec3 uOwnPaper, uOwnInk;
 
 float cov(vec2 p) {
   vec2 uv = (p - uBand.xy) / uBand.zw + 0.5;
   if (uv.y <= 0.0 || uv.y >= 1.0 || uv.x <= 0.0 || uv.x >= 1.0) return 0.0;
-  return texture2D(uText, uv).r;
+  return textureLod(uText, uv, 0.0).r;
 }
 void main() {
   vec2 p = vP;
+  vec2 at = (p - uBand.xy) / uBand.zw + 0.5;
+  if (textureLod(uText, at, uFar).r < 0.0015) discard;
   float face = cov(p);
   float px = 1.0 / uHeight;
   float ring = max(max(cov(p + vec2(1.4 * px, 0.0)), cov(p - vec2(1.4 * px, 0.0))), max(cov(p + vec2(0.0, 1.4 * px)), cov(p - vec2(0.0, 1.4 * px))));
@@ -197,13 +201,15 @@ void main() {
         uLight: { value: new THREE.Vector2() },
         uDepth: { value: 0.045 },
         uShow: { value: 1 },
+        /** The mipmap whose texels are about as wide as the shade is long. */
+        uFar: { value: 6 },
         uOwn: { value: 0 },
         uHaze: { value: 0.1 },
         uOwnPaper: { value: new THREE.Color() },
         uOwnInk: { value: new THREE.Color() },
       },
     );
-    material.defines = { SHADE_STEPS: 30 };
+    material.defines = { SHADE_STEPS: 26 };
     this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
     this.mesh.renderOrder = order;
     this.mesh.frustumCulled = false;
@@ -229,6 +235,7 @@ void main() {
     this.composer.material.uniforms.uName.value = this.name;
 
     const { uniforms } = this.mesh.material;
+    uniforms.uFar.value = Math.log2((0.05 * width) / band.width);
     uniforms.uBand.value.set(0, band.y, band.width, band.height);
     const pad = 0.12;
     this.mesh.position.set(0, band.y, 0);

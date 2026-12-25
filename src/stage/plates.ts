@@ -19,9 +19,13 @@ void main() {
   // Below its bottom edge a ground plate repeats itself mirrored, sinking quickly into solid ink.
   float below = max(uv.y - 1.0, 0.0);
   if (uv.y > 1.0) uv.y = max(1.0 - below, 0.0);
-  float c = texture2D(uMap, vec2(uv.x, uv.y * uInkV)).r;
   float cover = uSolid > 0.5 ? 1.0 : texture2D(uMap, vec2(uv.x, mix(uCoverV, 1.0, uv.y))).r;
   cover = below > 0.0 ? 1.0 : smoothstep(0.35, 0.65, cover);
+  // Most of a cut-out plate is empty, so stop before the costly part.
+  float alpha = cover * uPrinted;
+  if (alpha > 0.0) alpha *= reveal(vP, uShow);
+  if (alpha < 0.004) discard;
+  float c = texture2D(uMap, vec2(uv.x, uv.y * uInkV)).r;
   c = max(c, smoothstep(-0.02, 0.06, below) * step(0.0001, below));
 
   vec3 paper, ink;
@@ -36,7 +40,7 @@ void main() {
   c = mix(c, 1.0 - (1.0 - c) * clamp(lit, 0.0, 1.0), uLampOn);
 
   c = hush(clamp(c * uTone, 0.0, 1.0), vP);
-  gl_FragColor = vec4(mix(paper, ink, c), cover * reveal(vP, uShow) * uPrinted);
+  gl_FragColor = vec4(mix(paper, ink, c), alpha);
 }`;
 
 /** One engraved layer. Place it with `set`, in screen units. */
