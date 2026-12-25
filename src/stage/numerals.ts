@@ -161,11 +161,13 @@ void main() {
 
   // The shade: walk towards the light, and if a letter is in the way we are behind it.
   vec2 away = uLight - p;
+  // Never past the light itself, or letters on its far side would shade this one.
+  float reachable = min(uDepth, length(away));
   vec2 dir = away / max(length(away), 0.001);
   float shade = 0.0, near = 1.0;
   for (int i = 0; i < SHADE_STEPS; i++) {
     float t = (float(i) + 0.7) / float(SHADE_STEPS);
-    float s = cov(p + dir * uDepth * t);
+    float s = cov(p + dir * reachable * t);
     if (s > shade) { near = shade > 0.4 ? near : t; shade = s; }
     if (shade > 0.97) break;
   }
