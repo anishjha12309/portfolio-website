@@ -1,0 +1,92 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--bar);
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: #f7e3c2;
+  font-size: var(--size-s);
+  font-weight: 500;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+:global(html[data-bar="light"]) .bar {
+  color: var(--day-ink);
+}
+
+/* Over text the bar turns solid, in the paper of that text. Elsewhere the scene clears a strip for it. */
+:global(html[data-bar="day"]) .bar {
+  color: var(--day-ink);
+  background: var(--day-paper);
+}
+
+:global(html[data-bar="twilight"]) .bar {
+  background: var(--twilight-ink);
+}
+
+:global(html[data-bar="red"]) .bar {
+  background: var(--red-ink);
+}
+
+:global(html[data-bar="golden"]) .bar {
+  color: var(--golden-ink);
+  background: var(--golden-paper);
+}
+
+:global(html[data-bar="under"]) .bar {
+  color: var(--under-paper);
+  background: var(--under-ink);
+}
+
+:global(html[data-bar="celadon"]) .bar {
+  color: var(--celadon-ink);
+  background: var(--celadon-paper);
+}
+
+.bar a {
+  text-decoration: none;
+  padding-block: 0.6rem;
+}
+
+.bar a:hover {
+  text-decoration: underline;
+}
+
+.name {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  gap: clamp(0.9rem, 2.2vw, 2rem);
+}
+
+@media (max-width: 760px) {
+  .name,
+  .extra {
+    display: none;
+  }
+
+  .bar nav {
+    width: 100%;
+  }
+
+  .links {
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}
+
+/* Nothing can recolor the bar without scripts, so it stays with the hero. */
+@media (scripting: none) {
+  .bar {
+    position: absolute;
+  }
+}

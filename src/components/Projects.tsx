@@ -1,205 +1,151 @@
-"use client";
+import Image, { type StaticImageData } from "next/image";
+import type { CSSProperties } from "react";
+import { projects, projectsIntro, type Project } from "@/content/site";
+import arulRingtones from "../../public/products/arul-ringtones.webp";
+import arulWallpapers from "../../public/products/arul-wallpapers.webp";
+import codecontextScreen from "../../public/products/codecontext.webp";
+import passbookList from "../../public/products/passbook-list.webp";
+import passbookVoice from "../../public/products/passbook-voice.webp";
+import reflectScreen from "../../public/products/reflect.webp";
+import ProjectsWalk from "./ProjectsWalk";
+import styles from "./Projects.module.css";
 
-import { useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+type Shot = { src: StaticImageData; alt: string };
 
-type Project = {
-  name: string;
-  wordmark: string;
-  date: string;
-  blurb: string;
-  tags: string[];
-  href: string;
-  theme: { from: string; to: string; accent: string };
-  headline: string;
-  shot: string;
+/** `depth` is how far down its cavern plate the rock ceiling sits under the well. */
+const art: Record<Project["id"], { shots: Shot[]; depth: number }> = {
+  arul: {
+    shots: [
+      { src: arulWallpapers, alt: "Arul wallpapers screen" },
+      { src: arulRingtones, alt: "Arul ringtones screen" },
+    ],
+    depth: 0.12,
+  },
+  passbook: {
+    shots: [
+      { src: passbookList, alt: "Daily Passbook transactions screen" },
+      { src: passbookVoice, alt: "Daily Passbook language picker with ten languages" },
+    ],
+    depth: 0.18,
+  },
+  reflect: { shots: [{ src: reflectScreen, alt: "Reflect screen" }], depth: 0.24 },
+  codecontext: { shots: [{ src: codecontextScreen, alt: "CodeContext screen" }], depth: 0.14 },
 };
 
-const PROJECTS: Project[] = [
-  {
-    name: "CodeContext",
-    wordmark: "CODECONTEXT",
-    date: "Dec 2025",
-    blurb:
-      "RAG-based code intelligence engine for talking to repositories, with multi-provider LLM routing and credit-based billing.",
-    tags: ["RAG", "Next.js", "Full-Stack"],
-    href: "https://code-context.vercel.app/",
-    theme: { from: "#0b2a3a", to: "#04121a", accent: "#0099FF" },
-    headline: "Talk to any repository",
-    shot: "/images/projects/codecontext.png",
-  },
-  {
-    name: "Reflect",
-    wordmark: "REFLECT",
-    date: "May 2026",
-    blurb:
-      "A research tool that splits a question into sub-questions, runs parallel search agents, and returns a cited report with live streaming progress.",
-    tags: ["Multi-Agent", "FastAPI", "AI"],
-    href: "https://reflect-rust.vercel.app/",
-    theme: { from: "#241a3a", to: "#0d0820", accent: "#7c6cff" },
-    headline: "Parallel research agents",
-    shot: "/images/projects/reflect.png",
-  },
-  {
-    name: "Vibe Analyzer",
-    wordmark: "VIBE ANALYZER",
-    date: "Nov 2025",
-    blurb:
-      "Mood-classifies YouTube videos and matches them to Spotify tracks using in-browser sentiment analysis.",
-    tags: ["Sentiment", "React", "APIs"],
-    href: "https://vibe-analyzer-vert.vercel.app/",
-    theme: { from: "#123329", to: "#04140f", accent: "#1DB954" },
-    headline: "Match mood to music",
-    shot: "/images/projects/vibe-analyzer.png",
-  },
-];
-
-export default function Projects() {
-  const [i, setI] = useState(0);
-  const [dir, setDir] = useState(1);
-  const p = PROJECTS[i];
-
-  const go = (next: number) => {
-    setDir(next > i || (i === PROJECTS.length - 1 && next === 0) ? 1 : -1);
-    setI((next + PROJECTS.length) % PROJECTS.length);
-  };
-
+function Turf({ tiles, className }: { tiles: number; className: string }) {
   return (
-    <section
-      id="projects"
-      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-canvas py-16 md:py-24"
-    >
-      {/* Giant background wordmark */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <AnimatePresence mode="popLayout" custom={dir}>
-          <motion.span
-            key={p.wordmark}
-            custom={dir}
-            initial={{ x: dir * 120, opacity: 0 }}
-            animate={{ x: 0, opacity: 0.14 }}
-            exit={{ x: dir * -120, opacity: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="whitespace-nowrap font-serif italic text-bright"
-            style={{ fontSize: "clamp(5rem, 18vw, 16rem)", lineHeight: 1 }}
-          >
-            {p.wordmark}
-          </motion.span>
-        </AnimatePresence>
-      </div>
-
-      {/* Header row */}
-      <div className="shell relative z-10 mb-auto flex items-center justify-between pt-6">
-        <p className="eyebrow">
-          <span className="text-accent">✦</span> Selected Work
-        </p>
-        <p className="text-[14px] tracking-eyebrow text-ink/60">
-          {String(i + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
-        </p>
-      </div>
-
-      {/* Centered card */}
-      <div className="shell relative z-10 flex flex-1 items-center justify-center">
-        <div className="w-full max-w-3xl">
-          <AnimatePresence mode="wait" custom={dir}>
-            <motion.div
-              key={p.name}
-              custom={dir}
-              initial={{ y: 40, opacity: 0, scale: 0.97 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: -30, opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <a
-                href={p.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${p.name} — ${p.blurb}`}
-                className="group block"
-              >
-                <BrowserMockup project={p} />
-              </a>
-
-              {/* Card footer: name left / tags right */}
-              <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <h3 className="text-[22px] tracking-tightest text-bright md:text-[26px]">
-                    {p.name}
-                  </h3>
-                  <p className="mt-1 max-w-md text-[14px] leading-[1.5] text-ink/55">
-                    <span className="font-serif italic">{p.date}</span> —{" "}
-                    {p.blurb}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <span key={t} className="chip">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
-
-      {/* Controls */}
-      <div className="shell relative z-10 mt-auto flex items-center justify-center gap-4 pb-2 pt-10 md:pt-8 lg:pt-0">
-        <button
-          onClick={() => go(i - 1)}
-          aria-label="Previous project"
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline text-ink transition-colors hover:border-bright hover:text-bright"
-        >
-          ←
-        </button>
-        <button
-          onClick={() => go(i + 1)}
-          aria-label="Next project"
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline text-ink transition-colors hover:border-bright hover:text-bright"
-        >
-          →
-        </button>
-      </div>
-    </section>
+    <div className={className} aria-hidden="true">
+      {Array.from({ length: tiles }, (_, i) => (
+        <span key={i} className={styles.tile}>
+          {/* The second copy recolors the grass above the sod line into the daylight pair. */}
+          {[styles.soil, styles.grass].map((layer) => (
+            <span key={layer} className={layer}>
+              <Image src="/plates/strata.webp" alt="" width={2172} height={724} sizes="400px" />
+            </span>
+          ))}
+        </span>
+      ))}
+    </div>
   );
 }
 
-/**
- * CSS-drawn browser chrome framing a real product screenshot of the project.
- */
-function BrowserMockup({ project }: { project: Project }) {
-  const { theme } = project;
+function Panel({ project, first }: { project: Project; first: boolean }) {
+  const { shots, depth } = art[project.id];
+  const vars = {
+    "--shots": shots.reduce((sum, shot) => sum + shot.src.width / shot.src.height, 0),
+    "--gaps": shots.length,
+    "--depth": depth,
+  } as CSSProperties;
+
   return (
-    <div className="overflow-hidden rounded-[8px] border border-white/10 bg-black/40 shadow-2xl backdrop-blur-sm transition-transform duration-500 group-hover:-translate-y-1">
-      {/* Chrome bar */}
-      <div className="flex items-center gap-2 border-b border-white/10 bg-white/5 px-4 py-3">
-        <span className="h-3 w-3 rounded-full bg-white/25" />
-        <span className="h-3 w-3 rounded-full bg-white/20" />
-        <span className="h-3 w-3 rounded-full bg-white/15" />
-        <span className="ml-4 flex-1 truncate rounded-[4px] bg-black/30 px-3 py-1 text-[12px] text-ink/50">
-          {project.name.toLowerCase().replace(/\s+/g, "")}.app
-        </span>
-        <span className="text-ink/40" aria-hidden>
-          ↗
-        </span>
+    <article className={styles.panel} style={vars} data-panel aria-labelledby={`project-${project.id}`}>
+      <div className={styles.above} data-bar="golden">
+        {first && <p className={`${styles.sign} ${styles.signAbove}`}>{projectsIntro.above}</p>}
+        <div className={styles.words}>
+          <h3 id={`project-${project.id}`} className={styles.name}>
+            {project.name}
+          </h3>
+          <p className={styles.meta}>
+            {project.kind}, {project.date}
+          </p>
+          {project.above.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          {project.figures.length > 0 && (
+            <ul className={styles.figures}>
+              {project.figures.map((figure) => (
+                <li key={figure.label}>
+                  <span className={styles.value}>{figure.value}</span> <span>{figure.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <ul className={styles.links}>
+            {project.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={styles.scene}>
+          {shots.map((shot) => (
+            <Image
+              key={shot.alt}
+              className={styles.shot}
+              src={shot.src}
+              alt={shot.alt}
+              sizes={shot.src.width > shot.src.height ? "(min-width: 1024px) 640px, 75vw" : "(min-width: 1024px) 220px, 30vw"}
+            />
+          ))}
+          <Image className={styles.well} src="/plates/well.webp" alt="" width={720} height={870} sizes="(min-width: 1024px) 320px, 40vw" />
+        </div>
       </div>
 
-      {/* Real product screenshot (1440×900) — top-aligned, cover-cropped */}
-      <div
-        className="relative aspect-[16/10] w-full"
-        style={{
-          background: `radial-gradient(120% 90% at 20% 0%, ${theme.from} 0%, ${theme.to} 70%)`,
-        }}
-      >
-        <Image
-          src={project.shot}
-          alt={`${project.name} — ${project.headline}`}
-          fill
-          sizes="(max-width: 768px) 100vw, 768px"
-          className="object-cover object-top"
-        />
+      <Turf tiles={6} className={styles.turf} />
+
+      <div className={styles.below} data-bar="under">
+        {first && <p className={`${styles.sign} ${styles.signBelow}`}>{projectsIntro.below}</p>}
+        <div className={styles.words}>
+          {project.below.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          <p className={styles.stack}>{project.stack.join(", ")}.</p>
+        </div>
+        <div className={styles.hall}>
+          <div className={styles.shaft} aria-hidden="true" />
+          <Image
+            className={styles.cavern}
+            src={`/plates/cavern-${project.id}.webp`}
+            alt={project.machine}
+            width={1800}
+            height={1200}
+            sizes="(min-width: 1024px) 800px, 100vw"
+          />
+        </div>
       </div>
-    </div>
+    </article>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="projects" className={styles.section} data-cover aria-labelledby="projects-title">
+      <svg className={styles.defs} aria-hidden="true" focusable="false">
+        {/* Maps the underground paper and ink of the turf plate onto the golden pair. */}
+        <filter id="projects-daylight" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="1.005 0 0 0 0.098  0 0.925 0 0 0.109  0 0 0.775 0 0.026  0 0 0 1 0" />
+        </filter>
+      </svg>
+      <ProjectsWalk>
+        <header className={styles.intro}>
+          <h2 id="projects-title">{projectsIntro.title}</h2>
+        </header>
+        <Turf tiles={44} className={styles.ground} />
+        {projects.map((project, i) => (
+          <Panel key={project.id} project={project} first={i === 0} />
+        ))}
+      </ProjectsWalk>
+    </section>
   );
 }

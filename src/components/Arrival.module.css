@@ -1,0 +1,93 @@
+.arrival {
+  position: relative;
+  padding: 20vh var(--gutter) 55vh;
+  color: var(--golden-ink);
+  background: var(--golden-paper);
+}
+
+:global(html[data-stage="on"]) .arrival {
+  background: none;
+}
+
+:global(html:not([data-stage="on"])) .quote {
+  color: var(--golden-ink);
+}
+
+.quote {
+  width: clamp(18rem, 26.5vw, 30rem);
+  margin-bottom: 130vh;
+  color: #eaf2ff;
+  font-family: var(--display);
+  font-size: var(--title-s);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.quote footer {
+  margin-top: 0.9rem;
+  font: 400 var(--size-m) / 1.5 var(--text);
+}
+
+.text {
+  width: clamp(18rem, 26.5vw, 30rem);
+  display: grid;
+  gap: 1rem;
+}
+
+.text h2 {
+  font-size: var(--title-m);
+}
+
+p.text {
+  margin-top: 60vh;
+  font-family: var(--display);
+  font-size: var(--title-s);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+@media (max-width: 1000px), (max-aspect-ratio: 5/4) {
+  .arrival {
+    padding-inline: 0;
+  }
+
+  .quote {
+    width: auto;
+    padding: 2rem max(var(--gutter), calc((100vw - 38rem) / 2)) 2.25rem;
+    background: var(--twilight-ink);
+    border-block: 6px double #eaf2ff;
+  }
+
+  .text {
+    width: auto;
+    padding: 2.25rem max(var(--gutter), calc((100vw - 38rem) / 2)) 2.5rem;
+    background: var(--golden-paper);
+    border-block: 6px double var(--golden-ink);
+  }
+}
+
+:global(html[data-stage="off"]) .arrival {
+  padding-block: 5rem;
+}
+
+:global(html[data-stage="off"]) .quote {
+  margin-bottom: 5rem;
+}
+
+:global(html[data-stage="off"]) p.text {
+  margin-top: 3rem;
+}
+
+@media (scripting: none) {
+  .arrival {
+    padding-block: 5rem;
+  }
+
+  .quote {
+    margin-bottom: 5rem;
+  }
+
+  p.text {
+    margin-top: 3rem;
+  }
+}

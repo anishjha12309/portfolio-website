@@ -1,12 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#050505" />
-  <text
-    x="33"
-    y="46"
-    text-anchor="middle"
-    font-family="Playfair Display, Georgia, 'Times New Roman', serif"
-    font-style="italic"
-    font-size="42"
-    fill="#E1E1E1"
-  >A</text>
+  <rect width="64" height="64" rx="12" fill="#130b04"/>
+  <g fill="none" stroke="#f0b35a" stroke-width="6">
+    <circle cx="32" cy="32" r="24"/>
+    <path d="M32 8v10M56 32H46M32 56V46M8 32h10"/>
+    <path d="M32 32l11-11" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <circle cx="32" cy="32" r="6" fill="#f0b35a"/>
 </svg>

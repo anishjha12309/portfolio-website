@@ -1,0 +1,316 @@
+{
+ "banyan": {
+  "aspect": 0.9674,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 871,
+    "ink": 0.65886,
+    "cover": 0.67057
+   }
+  ]
+ },
+ "beach": {
+  "aspect": 3.0,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 2560,
+    "ink": 0.65869,
+    "cover": 0.67104
+   },
+   {
+    "w": 1408,
+    "ink": 0.65229,
+    "cover": 0.67455
+   }
+  ]
+ },
+ "city": {
+  "aspect": 3.0,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 2048,
+    "ink": 0.65673,
+    "cover": 0.67212
+   },
+   {
+    "w": 1152,
+    "ink": 0.64865,
+    "cover": 0.67568
+   }
+  ]
+ },
+ "cloud-low": {
+  "aspect": 3.7711,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 1584,
+    "ink": 0.65015,
+    "cover": 0.67492
+   }
+  ]
+ },
+ "cloud-tall": {
+  "aspect": 1.2895,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 542,
+    "ink": 0.65015,
+    "cover": 0.67492
+   }
+  ]
+ },
+ "crane": {
+  "aspect": 0.7895,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 758,
+    "ink": 0.65934,
+    "cover": 0.67033
+   }
+  ]
+ },
+ "delhi": {
+  "aspect": 3.0,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 2560,
+    "ink": 0.65869,
+    "cover": 0.67104
+   },
+   {
+    "w": 1408,
+    "ink": 0.65229,
+    "cover": 0.67455
+   }
+  ]
+ },
+ "garden": {
+  "aspect": 3.0,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 2048,
+    "ink": 0.65673,
+    "cover": 0.67212
+   },
+   {
+    "w": 1152,
+    "ink": 0.64865,
+    "cover": 0.67568
+   }
+  ]
+ },
+ "guests": {
+  "aspect": 3.0,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 2048,
+    "ink": 0.65673,
+    "cover": 0.67212
+   },
+   {
+    "w": 1152,
+    "ink": 0.64865,
+    "cover": 0.67568
+   }
+  ]
+ },
+ "highrise": {
+  "aspect": 0.2517,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 242,
+    "ink": 0.65957,
+    "cover": 0.67056
+   }
+  ]
+ },
+ "housing": {
+  "aspect": 0.8073,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 775,
+    "ink": 0.65934,
+    "cover": 0.67033
+   }
+  ]
+ },
+ "metro": {
+  "aspect": 3.0,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 2048,
+    "ink": 0.65673,
+    "cover": 0.67212
+   },
+   {
+    "w": 1152,
+    "ink": 0.64865,
+    "cover": 0.67568
+   }
+  ]
+ },
+ "moon": {
+  "aspect": 1.0025,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 512,
+    "ink": 0.65345,
+    "cover": 0.67391
+   }
+  ]
+ },
+ "mound": {
+  "aspect": 3.0,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 2048,
+    "ink": 0.65673,
+    "cover": 0.67212
+   },
+   {
+    "w": 1152,
+    "ink": 0.64865,
+    "cover": 0.67568
+   }
+  ]
+ },
+ "neem": {
+  "aspect": 0.738,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 664,
+    "ink": 0.65886,
+    "cover": 0.67057
+   }
+  ]
+ },
+ "office": {
+  "aspect": 0.383,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 368,
+    "ink": 0.65957,
+    "cover": 0.67056
+   }
+  ]
+ },
+ "room": {
+  "aspect": 1.7768,
+  "solid": true,
+  "sizes": [
+   {
+    "w": 2048,
+    "ink": 1.0,
+    "cover": null
+   },
+   {
+    "w": 1152,
+    "ink": 1.0,
+    "cover": null
+   }
+  ]
+ },
+ "sapling": {
+  "aspect": 0.3482,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 313,
+    "ink": 0.65909,
+    "cover": 0.67082
+   }
+  ]
+ },
+ "scaffold": {
+  "aspect": 0.6725,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 646,
+    "ink": 0.65957,
+    "cover": 0.67056
+   }
+  ]
+ },
+ "snail": {
+  "aspect": 1.7734,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 512,
+    "ink": 0.64365,
+    "cover": 0.67929
+   }
+  ]
+ },
+ "soil": {
+  "aspect": 3.3727,
+  "solid": true,
+  "sizes": [
+   {
+    "w": 1408,
+    "ink": 1.0,
+    "cover": null
+   }
+  ]
+ },
+ "sphinx": {
+  "aspect": 1.4857,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 1280,
+    "ink": 0.65852,
+    "cover": 0.67074
+   },
+   {
+    "w": 768,
+    "ink": 0.6536,
+    "cover": 0.67383
+   }
+  ]
+ },
+ "valley": {
+  "aspect": 3.0,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 2560,
+    "ink": 0.65869,
+    "cover": 0.67104
+   },
+   {
+    "w": 1408,
+    "ink": 0.65229,
+    "cover": 0.67455
+   }
+  ]
+ },
+ "watchett": {
+  "aspect": 0.6813,
+  "solid": false,
+  "sizes": [
+   {
+    "w": 640,
+    "ink": 0.65941,
+    "cover": 0.67065
+   }
+  ]
+ }
+}

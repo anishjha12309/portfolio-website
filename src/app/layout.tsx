@@ -1,65 +1,41 @@
-import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { person } from "@/content/site";
 import "./globals.css";
 
-// Primary grotesque-neutral sans (Helvetica Now Display equivalent).
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-inter",
+const imbue = localFont({
+  src: "../fonts/imbue.woff2",
+  weight: "400 700",
+  variable: "--font-imbue",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+
+const archivo = localFont({
+  src: "../fonts/archivo.woff2",
+  weight: "400 700",
+  variable: "--font-archivo",
   display: "swap",
 });
 
-// Display serif — Playfair Display: a refined, professional editorial serif.
-// Reuses the same --font-nyght CSS variable so every existing font-serif /
-// italic usage picks it up with no other edits.
-const nyght = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-nyght",
-  display: "swap",
-});
-
-const siteUrl = "https://anishjha-dev.vercel.app";
-const description =
-  "Anish Kumar Jha — Full-Stack Engineer & AI-systems builder. I ship end-to-end products: pgvector RAG pipelines, real-time microservices, and sub-1.2s, animation-rich interfaces.";
+const description = `${person.role}. ${person.pitch}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Anish Kumar Jha — Full-Stack Engineer",
+  metadataBase: new URL(person.url),
+  title: { default: `${person.name}, ${person.role.toLowerCase()}`, template: `%s, ${person.name}` },
   description,
-  keywords: [
-    "Anish Kumar Jha",
-    "Full-Stack Engineer",
-    "AI Engineer",
-    "RAG",
-    "Next.js",
-    "FastAPI",
-    "React",
-    "portfolio",
-  ],
-  authors: [{ name: "Anish Kumar Jha" }],
-  openGraph: {
-    title: "Anish Kumar Jha — Full-Stack Engineer",
-    description,
-    url: siteUrl,
-    siteName: "Anish Kumar Jha",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Anish Kumar Jha — Full-Stack Engineer",
-    description,
-  },
+  authors: [{ name: person.name, url: person.url }],
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: person.name, title: `${person.name}, ${person.role.toLowerCase()}`, description },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export const viewport: Viewport = { themeColor: "#130b04", colorScheme: "only light" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${nyght.variable}`}>
-      <body className="bg-canvas text-ink antialiased">{children}</body>
+    <html lang="en" className={`${imbue.variable} ${archivo.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

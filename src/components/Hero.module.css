@@ -1,0 +1,127 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  padding: 0 var(--gutter) clamp(1.5rem, 5vh, 3rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  color: #f7dcae;
+}
+
+.about {
+  max-width: 21rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.role {
+  font-family: var(--display);
+  font-size: var(--title-s);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.start {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: end;
+}
+
+.pull {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.35rem 1.5rem 0.35rem 0.6rem;
+  background: var(--gaslight-paper);
+  color: var(--gaslight-ink);
+  font-size: var(--size-l);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 3px;
+  box-shadow: 0 0 0 3px var(--gaslight-ink), 0 0 0 4px var(--gaslight-paper);
+  transition: background-color 0.2s ease;
+}
+
+.pull:hover {
+  background: #ffd08a;
+}
+
+.pull:focus-visible {
+  outline-offset: 8px;
+}
+
+.lever {
+  width: 3.4rem;
+  height: 3.4rem;
+  overflow: visible;
+}
+
+.plate {
+  fill: var(--gaslight-ink);
+}
+
+.ticks {
+  fill: none;
+  stroke: var(--gaslight-paper);
+  stroke-width: 1.6;
+}
+
+.arm {
+  fill: var(--gaslight-ink);
+  transform-origin: 32px 54px;
+  transform: rotate(-32deg);
+  transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.handle {
+  fill: #fff3dc;
+  stroke: var(--gaslight-ink);
+  stroke-width: 1.6;
+}
+
+.pivot {
+  fill: var(--gaslight-paper);
+  stroke: var(--gaslight-ink);
+  stroke-width: 1.6;
+}
+
+.pull:hover .arm {
+  transform: rotate(-18deg);
+}
+
+.pull:active .arm,
+.pull[data-pulled] .arm {
+  transform: rotate(36deg);
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hero {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .about {
+    max-width: none;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .about p {
+    max-width: 24rem;
+  }
+
+  .start {
+    justify-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arm {
+    transition: none;
+  }
+}

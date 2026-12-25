@@ -1,0 +1,297 @@
+.section {
+  --jar: min(15.5rem, 31svh);
+  --arch: clamp(4.5rem, 16svh, 10rem);
+  position: relative;
+  background: var(--celadon-paper);
+  color: var(--celadon-ink);
+}
+
+.hall {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: clip;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 88%, transparent);
+}
+
+.plate {
+  position: absolute;
+  inset: -3rem 0 0;
+}
+
+.plate img {
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.intro {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--arch) * 0.34);
+  left: 50%;
+  translate: -50% 0;
+  width: min(46rem, 100%);
+  padding: 1.25rem var(--gutter) 2.5rem;
+  text-align: center;
+  isolation: isolate;
+}
+
+/* The engraver's vignette: paper left open behind the words. */
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2rem -5.5rem -1rem;
+  background: radial-gradient(
+    closest-side,
+    var(--celadon-paper) 68%,
+    color-mix(in srgb, var(--celadon-paper) 80%, transparent) 82%,
+    transparent
+  );
+}
+
+.intro h2 {
+  font-size: var(--title-l);
+  line-height: 0.95;
+}
+
+.intro p {
+  max-width: 31rem;
+  margin: 0.5rem auto 0;
+  font-size: var(--size-l);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.arch {
+  position: absolute;
+  z-index: 0;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: var(--arch);
+  overflow: hidden;
+  fill: none;
+  stroke: var(--under-ink);
+}
+
+.arch path {
+  vector-effect: non-scaling-stroke;
+}
+
+.arch .archSolid {
+  fill: var(--under-ink);
+  stroke: none;
+}
+
+.cases {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: clamp(1rem, 2.2vw, 2.5rem);
+  max-width: 84rem;
+  margin: calc(var(--jar) * -0.8) auto 0;
+  padding: 0 var(--gutter);
+}
+
+.case {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 1.75rem;
+}
+
+.exhibit {
+  position: relative;
+  justify-self: center;
+  align-self: end;
+  width: min(100%, var(--jar));
+}
+
+.jar {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 759;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.shade {
+  position: absolute;
+  bottom: -0.7rem;
+  left: -6%;
+  width: 112%;
+  max-width: none;
+  height: 1.75rem;
+  stroke: var(--celadon-ink);
+  stroke-width: 1.5;
+}
+
+.shade line {
+  vector-effect: non-scaling-stroke;
+}
+
+.label {
+  padding: 0.9rem 0.875rem 1.1rem;
+  border: 1px solid var(--celadon-ink);
+  outline: 1px solid var(--celadon-ink);
+  outline-offset: 3px;
+  text-align: center;
+}
+
+.label h3 {
+  font-size: clamp(1.875rem, 1.3rem + 1.3vw, 2.5rem);
+}
+
+.label ul {
+  margin-top: 0.5rem;
+  font-size: var(--size-m);
+  line-height: 1.55;
+}
+
+.label li {
+  display: inline;
+}
+
+.label li span {
+  white-space: nowrap;
+}
+
+.label li:not(:last-child)::after {
+  content: ", ";
+}
+
+.descent {
+  display: block;
+  width: 100%;
+  height: 117px;
+  margin-top: clamp(3rem, 8svh, 6rem);
+  margin-bottom: -1px;
+  fill: var(--red-ink);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .plate {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(3rem);
+  }
+}
+
+/* Upright screens: the words sit on clean paper and the hall opens below them. */
+@media (max-aspect-ratio: 1/1) {
+  .hall {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .intro {
+    position: relative;
+    top: 0;
+    left: 0;
+    translate: none;
+    align-self: center;
+    padding: calc(var(--arch) * 0.55) var(--gutter) 0;
+  }
+
+  .intro::before {
+    display: none;
+  }
+
+  .plate img {
+    object-position: 40% 100%;
+  }
+
+  .view {
+    position: relative;
+    flex: 1;
+    margin-top: 0.5rem;
+    mask-image: linear-gradient(transparent, #000 18%, #000 88%, transparent);
+  }
+}
+
+@media (max-width: 64rem) {
+  .section {
+    --jar: min(17rem, 42vw);
+  }
+
+  .cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    row-gap: 4rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .section {
+    --arch: 4.5rem;
+  }
+
+  .hall {
+    height: 88svh;
+  }
+
+  .cases {
+    display: block;
+    margin-top: -6.5rem;
+  }
+
+  .case {
+    grid-template-columns: 34% minmax(0, 1fr);
+    grid-template-rows: auto;
+    column-gap: 1.25rem;
+    align-items: end;
+    padding: 1.75rem 0 1.25rem;
+  }
+
+  .case + .case {
+    border-top: 1px solid var(--celadon-ink);
+  }
+
+  .exhibit {
+    width: 100%;
+  }
+
+  .shade {
+    bottom: -0.45rem;
+    left: -5%;
+    width: 110%;
+    height: 1.1rem;
+    stroke-width: 1;
+  }
+
+  .label {
+    align-self: center;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    text-align: left;
+  }
+
+  .label h3 {
+    font-size: clamp(1.75rem, 8.5vw, 2.125rem);
+  }
+
+  .label ul {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,46 @@
+html:has(.page) {
+  background: var(--red-ink);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: clamp(2rem, 6svh, 5rem) var(--gutter) clamp(1.5rem, 4svh, 3rem);
+  color: var(--red-paper);
+  text-align: center;
+}
+
+.year {
+  font-size: min(23vw, 30svh, 22rem);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.words {
+  margin-top: 1.25rem;
+  font-size: var(--size-l);
+  /* Plain red-paper on red-ink falls just short of 4.5:1 at this size. */
+  color: color-mix(in srgb, var(--red-paper) 86%, var(--golden-paper));
+}
+
+.words a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding-block: 0.25rem;
+}
+
+.crab {
+  width: min(48rem, 100%, 60svh);
+  height: auto;
+  margin-block: auto 0;
+  padding-top: 1.25rem;
+}
+
+.page ::selection {
+  background: var(--red-paper);
+  color: var(--red-ink);
+}
